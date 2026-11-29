@@ -79,151 +79,151 @@ Requirement N is written RN. Property N refers to the numbered properties in des
     - _Requirements: R4.1, R4.2, R5.2, R6.1, R7.1, R10.1, R11.2, R13.1, R13.2, R13.3, R14.2, R15.1, R17.2, R19.1_
   - [x] 3.6 Run `npm test`, `npm run build` and `npm run lint`; all three must pass before moving on
 
-- [ ] 4. Implement signals in `src/core/signals.ts`
-  - [ ] 4.1 Implement `stockSignals` for `stockout` and `stockoutRisk`
+- [x] 4. Implement signals in `src/core/signals.ts`
+  - [x] 4.1 Implement `stockSignals` for `stockout` and `stockoutRisk`
     - Evaluate from the latest accepted report at or before the Reading_Period, however old
     - `stockout` `raisedPeriod`: start of the latest unbroken run of zero-stock reports; suppresses `stockoutRisk`
     - `stockoutRisk` `raisedPeriod` (R17.2): replay the filter forward over the reports, recording `periodsOfStock` after each one, and take the earliest report of the latest unbroken run ending at the latest report where stock > 0 and `periodsOfStock` < `leadTimePeriods`. Never derive it from `stockOnHand` alone
     - _Requirements: R17.1, R17.2, R17.3, R17.4, R17.5, R17.6, R16.4_
-  - [ ] 4.2 Implement `silentSignal`
+  - [x] 4.2 Implement `silentSignal`
     - Raise when the Reading_Period minus the latest accepted period >= `silencePeriods`; `raisedPeriod` = latest period + `silencePeriods`; `periodsOfStock` null; none when there is no accepted report
     - _Requirements: R18.1, R18.2, R18.3, R18.4, R18.5, R18.6, R21.2, R21.3, R21.4, R16.5_
-  - [ ] 4.3 Implement `consumptionShiftSignal`
+  - [x] 4.3 Implement `consumptionShiftSignal`
     - Raised by the confirming report, with `raisedPeriod` = that report's `period`; active until the next accepted report of the Series; none during warm-up; `periodsOfStock` numeric
     - _Requirements: R19.1, R19.2, R19.3, R19.4, R19.5, R11.6_
-  - [ ] 4.4 Implement `dataQualitySignal`
+  - [x] 4.4 Implement `dataQualitySignal`
     - Compare the latest report with the one for the immediately preceding period; unbalanced when |stock - (prev stock + received - consumed)| > `balanceTolerance` (equal counts as balanced); skip when there is no preceding period; `raisedPeriod` is the latest report's `period`; `periodsOfStock` null
     - _Requirements: R20.1, R20.2, R20.3, R20.4, R20.5, R20.6, R20.7_
-  - [ ] 4.5 Implement `orderByUrgency`
+  - [x] 4.5 Implement `orderByUrgency`
     - Sort by kind rank, then ascending `periodsOfStock` (null last), then `facilityId`, then `commodityId` by UTF-16 code-unit order, without locale comparison
     - _Requirements: R16.6, R21.1, R22.1, R22.2, R22.3, R22.4, R22.5_
-  - [ ]* 4.6 Write unit tests in `src/core/signals.test.ts`
+  - [x]* 4.6 Write unit tests in `src/core/signals.test.ts`
     - One raised and one absent example per kind, and the stockout over stockoutRisk case
     - Fixed example for R17.2: a series whose baseline changes during a low-stock run, where a stock-only scan gives a different `raisedPeriod` than the filter replay
     - _Requirements: R17.2, R17.4, R18, R19, R20, R22_
-  - [ ] 4.7 Run `npm test`, `npm run build` and `npm run lint`; all three must pass before moving on
+  - [x] 4.7 Run `npm test`, `npm run build` and `npm run lint`; all three must pass before moving on
 
-- [ ] 5. Implement `signalsAt`
-  - [ ] 5.1 Add `signalsAt(state, period, config?)` to `src/core/index.ts`
+- [x] 5. Implement `signalsAt`
+  - [x] 5.1 Add `signalsAt(state, period, config?)` to `src/core/index.ts`
     - Return `[]` for a Reading_Period that is not an integer in 0..`Number.MAX_SAFE_INTEGER`
     - For each Series, replay to the period, skip Series with no report at or before it, gather the signals from task 4, then call `orderByUrgency` once
     - Never mutate `State`; leave stored reports unchanged
     - _Requirements: R16.1, R16.6, R21.1, R22.5, R23.1, R23.2, R23.3, R23.4, R23.5, R24.1, R24.2_
-  - [ ]* 5.2 Write integration tests in `src/core/index.test.ts`
+  - [x] 5.2 Write integration tests in `src/core/index.test.ts`
     - A short multi-period scenario wiring `ingest` and `signalsAt`, an invalid Reading_Period, and a Reading_Period before any report
     - Extend the task 3.5 worked example with the signal-level checks: no Signal at periods 1 to 9; at period 10 a `consumptionShift` Signal and a `stockoutRisk` Signal, each with `raisedPeriod` 10 and `periodsOfStock` 6
     - _Requirements: R23.3, R23.4, R23.5_
-  - [ ] 5.3 Run `npm test`, `npm run build` and `npm run lint`; all three must pass before moving on
+  - [x] 5.3 Run `npm test`, `npm run build` and `npm run lint`; all three must pass before moving on
 
-- [ ] 6. Implement `buildConfig`
-  - [ ] 6.1 Add `buildConfig(overrides)` to `src/core/config.ts`
+- [x] 6. Implement `buildConfig`
+  - [x] 6.1 Add `buildConfig(overrides)` to `src/core/config.ts`
     - Merge overrides over `defaultConfig`, then call `validateConfig` from task 1.4 on the result (no second copy of the range rules)
     - _Requirements: R24.5_
-  - [ ] 6.2 Make `ingest` and `signalsAt` default their `config` argument to `defaultConfig`
+  - [x] 6.2 Make `ingest` and `signalsAt` default their `config` argument to `defaultConfig`
     - Neither function validates the config or throws
     - _Requirements: R24.5_
   - [ ]* 6.3 Extend `src/core/config.test.ts` with `buildConfig` merge tests
     - Valid overrides merge over the defaults, and an invalid override throws; the per-field validation examples are already covered by task 1.5
     - _Requirements: R24.5_
-  - [ ] 6.4 Run `npm test`, `npm run build` and `npm run lint`; all three must pass before moving on
+  - [x] 6.4 Run `npm test`, `npm run build` and `npm run lint`; all three must pass before moving on
 
-- [ ] 7. Property tests: validation, ingest and purity
-  - [ ] 7.1 Create `src/core/arbitraries.ts` (test-only helper)
+- [x] 7. Property tests: validation, ingest and purity
+  - [x] 7.1 Create `src/core/arbitraries.ts` (test-only helper)
     - `fast-check` arbitraries for valid and invalid `ReportEvent`s, a Series built by folding valid reports through `stepSeries`, valid `Config`s, and a series whose baseline changes during a low-stock run
     - _Requirements: R25.1, R25.2_
-  - [ ] 7.2 Write property test for invalid reports
+  - [x] 7.2 Write property test for invalid reports
     - **Property 1: Invalid reports never change the state**
     - **Validates: Requirements R1.1, R1.2, R1.3, R1.4, R1.5**
-  - [ ] 7.3 Write property test for duplicates and out-of-order reports
+  - [x] 7.3 Write property test for duplicates and out-of-order reports
     - **Property 2: Duplicate and out-of-order reports are ignored**
     - **Validates: Requirements R2.1, R2.3, R2.4**
-  - [ ] 7.4 Write property test for append and independence
+  - [x] 7.4 Write property test for append and independence
     - **Property 3: Accepted reports append exactly one, and series stay independent**
     - **Validates: Requirements R2.2, R3.1, R3.2, R3.3, R3.4**
-  - [ ] 7.5 Write property test for purity
+  - [x] 7.5 Write property test for purity
     - **Property 21: `ingest` and `signalsAt` are pure and deterministic**
     - **Validates: Requirements R24.1, R24.2**
-  - [ ] 7.6 Run `npm test`, `npm run build` and `npm run lint`; all three must pass before moving on
+  - [x] 7.6 Run `npm test`, `npm run build` and `npm run lint`; all three must pass before moving on
 
-- [ ] 8. Property tests: filter
-  - [ ] 8.1 Write property test for baseline updates
+- [x] 8. Property tests: filter
+  - [x] 8.1 Write property test for baseline updates
     - **Property 4: Baseline changes only on a non-censored, non-breach-run report**
     - **Validates: Requirements R4.1, R4.2, R4.3, R7.3, R9.1, R12.1, R12.2, R12.3**
-  - [ ] 8.2 Write property test for `consumed`-only behaviour
+  - [x] 8.2 Write property test for `consumed`-only behaviour
     - **Property 5: Baseline and breach test depend only on `consumed`**
     - **Validates: Requirements R4.4, R8.1, R8.2, R8.3**
-  - [ ] 8.3 Write property test for warm-up
+  - [x] 8.3 Write property test for warm-up
     - **Property 6: Warm-up suppresses breach and consumptionShift, not other signals**
     - **Validates: Requirements R6.1, R6.2, R6.3, R6.4, R6.5, R19.4**
-  - [ ] 8.4 Write property test for the breach test
+  - [x] 8.4 Write property test for the breach test
     - **Property 7: Breach is `consumed` above the floored band, tested against the prior baseline**
     - **Validates: Requirements R5.1, R5.2, R5.3, R5.4, R7.1, R7.2, R7.4, R7.5, R7.6**
-  - [ ] 8.5 Write property test for censored reports
+  - [x] 8.5 Write property test for censored reports
     - **Property 8: Censored reports leave the filter's bookkeeping untouched**
     - **Validates: Requirements R9.1, R9.2, R9.3, R10.4**
-  - [ ] 8.6 Write property test for breach run and classification
+  - [x] 8.6 Write property test for breach run and classification
     - **Property 9: Breach run drives classification, and only `persistK` consecutive breaches confirm a shift**
     - **Validates: Requirements R10.1, R10.2, R10.3, R10.5, R10.6, R11.1, R11.2, R11.3, R11.4, R11.5**
-  - [ ] 8.7 Write property test for transient spikes
+  - [x] 8.7 Write property test for transient spikes
     - **Property 10: `transientSpike` raises no consumptionShift and no class-driven action signal**
     - **Validates: Requirements R11.6**
-  - [ ] 8.8 Write property test for the shift reset
+  - [x] 8.8 Write property test for the shift reset
     - **Property 11: Structural shift resets the baseline to the run's mean**
     - **Validates: Requirements R13.1, R13.2, R13.3, R13.4**
-  - [ ] 8.9 Write property test for the forecast
+  - [x] 8.9 Write property test for the forecast
     - **Property 12: Forecast consumption is the floored maximum of baseline and run mean**
     - **Validates: Requirements R14.1, R14.2, R14.3, R14.4**
-  - [ ] 8.10 Write property test for periods of stock
+  - [x] 8.10 Write property test for periods of stock
     - **Property 13: Periods of stock is stock divided by forecast, never negative, monotone in stock**
     - **Validates: Requirements R15.1, R15.2, R15.3, R15.4, R15.5, R15.6, R22.6**
-  - [ ] 8.11 Run `npm test`, `npm run build` and `npm run lint`; all three must pass before moving on
+  - [x] 8.11 Run `npm test`, `npm run build` and `npm run lint`; all three must pass before moving on
 
-- [ ] 9. Property tests: signals and `signalsAt`
-  - [ ] 9.1 Write property test for signal shape and unique keys
+- [x] 9. Property tests: signals and `signalsAt`
+  - [x] 9.1 Write property test for signal shape and unique keys
     - **Property 14: Signals have a valid kind/tier/periodsOfStock shape with no duplicate keys**
     - **Validates: Requirements R16.1, R16.2, R16.3, R16.4, R16.5, R16.6, R21.1**
-  - [ ] 9.2 Write property test for stockout and stockoutRisk, with a changing baseline
+  - [x] 9.2 Write property test for stockout and stockoutRisk, with a changing baseline
     - **Property 15: Stockout and stockout-risk are raised from the latest report and are mutually exclusive**
     - The generator must produce a series whose baseline changes during the low-stock run (rising baseline or confirmed structural shift), and the test must assert that `raisedPeriod` equals the filter-replay result, not a stock-only scan
     - **Validates: Requirements R17.1, R17.2, R17.3, R17.4, R17.5, R17.6**
-  - [ ] 9.3 Write property test for silence
+  - [x] 9.3 Write property test for silence
     - **Property 16: Silence is raised exactly once per stretch with a stable `raisedPeriod`**
     - **Validates: Requirements R18.1, R18.2, R18.3, R18.4, R18.5, R18.6, R21.2, R21.3, R21.4**
-  - [ ] 9.4 Write property test for consumption shift
+  - [x] 9.4 Write property test for consumption shift
     - **Property 17: Consumption shift is raised once per confirmed structural shift and stays active until the next report**
     - **Validates: Requirements R19.1, R19.2, R19.3, R19.5**
-  - [ ] 9.5 Write property test for data quality
+  - [x] 9.5 Write property test for data quality
     - **Property 18: Data quality is raised exactly when consecutive-period stock is unbalanced**
     - **Validates: Requirements R20.1, R20.2, R20.3, R20.4, R20.5, R20.6, R20.7**
-  - [ ] 9.6 Write property test for ordering
+  - [x] 9.6 Write property test for ordering
     - **Property 19: Signals are totally ordered, deterministically, independent of input order**
     - **Validates: Requirements R22.1, R22.2, R22.3, R22.4, R22.5**
-  - [ ] 9.7 Write property test for reading a past period
+  - [x] 9.7 Write property test for reading a past period
     - **Property 20: Reading a past period uses only reports at or before it**
     - **Validates: Requirements R23.1, R23.2, R23.3, R23.4, R23.5**
-  - [ ] 9.8 Write property test for replay equivalence
+  - [x] 9.8 Write property test for replay equivalence
     - **Property 22: Ingesting a sequence once equals replaying only its accepted reports in order**
     - Sequences of 0 to 1,000 reports
     - **Validates: Requirements R24.4**
-  - [ ] 9.9 Run `npm test`, `npm run build` and `npm run lint`; all three must pass before moving on
+  - [x] 9.9 Run `npm test`, `npm run build` and `npm run lint`; all three must pass before moving on
 
-- [ ] 10. Property tests: config, source constraints, suite limits
-  - [ ] 10.1 Write property test for `buildConfig`
+- [x] 10. Property tests: config, source constraints, suite limits
+  - [x] 10.1 Write property test for `buildConfig`
     - **Property 23: `buildConfig` validates every field once and never lets `ingest`/`signalsAt` throw**
     - Cover all eleven fields, including `escalateAfterPeriods` and `ackGracePeriods` (integer >= 0)
     - **Validates: Requirements R24.5**
-  - [ ]* 10.2 Write a source-scan test in `src/core/purity.test.ts`
-    - Assert no `src/core` source file (excluding tests) references `Date`, `Math.random`, `window`, `document`, `setTimeout`, `setInterval` or `requestAnimationFrame`
+  - [x] 10.2 Write a source-scan test in `src/core/purity.test.ts`
+    - Scan `src/core` non-test source files only, and assert none references `Date`, `Math.random`, `window`, `document`, `setTimeout`, `setInterval` or `requestAnimationFrame`
     - _Requirements: R24.3_
   - [ ]* 10.3 Check suite conventions
     - Every test file imports `describe`, `it`, `expect` from `vitest`; every property test runs at least 100 cases; every function exported from `src/core` has a property test; no assertion depends on an exact tuned constant; the full single-run suite finishes in 60 seconds or less
     - _Requirements: R25.1, R25.2, R25.3, R25.4, R25.6_
-  - [ ] 10.4 Final check: run `npm test`, `npm run build` and `npm run lint`; all three must pass
+  - [x] 10.4 Final check: run `npm test`, `npm run build` and `npm run lint`; all three must pass
     - If a property test fails, report the shrunk counterexample and seed, and do not narrow generators or assertions to make it pass (R25.5)
 
 ## Notes
 
-- Tasks marked with `*` are optional and can be skipped for a faster MVP. Task 1 has no optional sub-tasks. The optional ones are the unit and integration test sub-tasks in tasks 2 to 6, the `*` sub-tasks 10.2 and 10.3, and nothing else. All property-test sub-tasks (7.1 to 7.5, 8.1 to 8.10, 9.1 to 9.8 and 10.1) are required.
+- Tasks marked with `*` are optional and can be skipped for a faster MVP. Task 1 has no optional sub-tasks. The optional ones are the unit and integration test sub-tasks in tasks 2 to 6 except 5.2, the `*` sub-task 10.3, and nothing else. Sub-tasks 5.2 and 10.2 are required. All property-test sub-tasks (7.1 to 7.5, 8.1 to 8.10, 9.1 to 9.8 and 10.1) are required.
 - The final `npm test`, `npm run build` and `npm run lint` step in each top-level task is required.
 - Each task references specific requirements for traceability.
 - Property tests validate the universal properties in design.md; unit tests cover worked examples and wiring.

@@ -157,9 +157,9 @@ The ambiguities found in the sources are listed in the Decisions section, number
 
 #### Acceptance Criteria
 
-1. WHILE the Breach_Run is 0, THE Cyberstride SHALL assign the Series_Class `normal`.
+1. WHILE the Breach_Run is 0, THE Cyberstride SHALL assign the Series_Class `normal`, except on the Accepted_Report that confirms a structural shift under criterion 3.
 2. WHILE the Breach_Run is at least 1 and less than `persistK` (default 3), THE Cyberstride SHALL assign the Series_Class `transientSpike`.
-3. WHILE the Breach_Run is at least `persistK`, THE Cyberstride SHALL assign the Series_Class `structuralShift`.
+3. WHEN an Accepted_Report makes the Breach_Run reach `persistK`, THE Cyberstride SHALL assign the Series_Class `structuralShift` and SHALL then reset the Breach_Run to 0 (R13.3), so that the confirming report has Series_Class `structuralShift` and Breach_Run 0. The Series_Class stays `structuralShift` until the next non-censored Accepted_Report is classified.
 4. WHEN an accepted report has `consumed` less than or equal to `mean + kSigma * sd` and `stockOnHand` above 0, THE Cyberstride SHALL set the Breach_Run to 0 and assign the Series_Class `normal`.
 5. IF an accepted report has `stockOnHand` of 0, THEN THE Cyberstride SHALL leave the Breach_Run and the Series_Class unchanged, because the report counts as neither a breach nor a non-breach.
 6. IF the Series_Class is `transientSpike`, THEN THE Cyberstride SHALL NOT raise a `consumptionShift` Signal and SHALL NOT raise any Signal whose Tier is action because of the Series_Class.
@@ -306,7 +306,7 @@ The ambiguities found in the sources are listed in the Decisions section, number
 
 1. WHEN `signalsAt` is called with a Reading_Period that is an integer from 0 to 9,007,199,254,740,991 (`Number.MAX_SAFE_INTEGER`) inclusive, THE Cyberstride SHALL compute Signals from only those Accepted_Reports whose `period` is less than or equal to the Reading_Period.
 2. WHEN `signalsAt` is called with a Reading_Period, THE Cyberstride SHALL exclude every Report whose `period` is greater than the Reading_Period from the returned Signals, and SHALL leave the stored Reports in the State unchanged.
-3. FOR ALL States and Reading_Periods, THE Cyberstride SHALL return Signals from a State holding all Reports that are equal, in content and order, to the Signals returned from a State holding only the Reports whose `period` is less than or equal to the Reading_Period.
+3. FOR ALL States and Reading_Periods, THE Cyberstride SHALL return Signals from a State holding all Accepted_Reports that are equal, in content and order, to the Signals returned from a State holding only the Accepted_Reports whose `period` is less than or equal to the Reading_Period.
 4. IF the Reading_Period is not an integer from 0 to 9,007,199,254,740,991 (`Number.MAX_SAFE_INTEGER`) inclusive (including negative numbers, non-integers, NaN, Infinity, null, undefined, and non-numeric values), THEN THE Cyberstride SHALL return an empty Signal list, SHALL NOT throw an exception, and SHALL leave the State unchanged.
 5. IF the Reading_Period is a valid integer and no Accepted_Report has a `period` less than or equal to it, THEN THE Cyberstride SHALL return an empty Signal list without throwing an exception.
 

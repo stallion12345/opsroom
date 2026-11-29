@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run all gates after each spec task",
+      "trigger": "PostTaskExec",
+      "description": "Runs tests, build, and lint after each spec task completes",
+      "action": {
+        "type": "command",
+        "command": "npm run check"
+      }
+    }
+  ]
+}

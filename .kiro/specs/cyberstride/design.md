@@ -245,7 +245,7 @@ Prework analysis (see tool output) classified every acceptance criterion and the
 
 ### Property 9: Breach run drives classification, and only `persistK` consecutive breaches confirm a shift
 
-*For any* Series, after every Accepted_Report that is not censored and not rejected: `breachRun` SHALL be exactly 1 more than its value before the report if the report is a Breach, and exactly 0 if the report is a non-breach with `stockOnHand` greater than 0; the Series_Class SHALL be `normal` when `breachRun` is 0, `transientSpike` when `breachRun` is at least 1 and less than `persistK`, and `structuralShift` when `breachRun` is at least `persistK`. Consequently, *for any* run of accepted reports, a single isolated Breach SHALL never make the Series_Class `structuralShift`, and *for any* run of exactly `persistK` consecutive Breaches, the Series_Class SHALL become `structuralShift`.
+*For any* Series, after every Accepted_Report that is not censored and not rejected: if the report confirms a shift (a shift event is emitted), the Series_Class SHALL be `structuralShift` and `breachRun` SHALL be 0; otherwise `breachRun` SHALL be exactly 1 more than its value before the report if the report is a Breach, and exactly 0 if the report is a non-breach with `stockOnHand` greater than 0, and the Series_Class SHALL be `normal` when `breachRun` is 0 and `transientSpike` when `breachRun` is at least 1 and less than `persistK`. Consequently, *for any* run of accepted reports, a single isolated Breach SHALL never make the Series_Class `structuralShift`, and *for any* run of exactly `persistK` consecutive Breaches, the Series_Class SHALL become `structuralShift`.
 
 **Validates: Requirements 10.1, 10.2, 10.3, 10.5, 10.6, 11.1, 11.2, 11.3, 11.4, 11.5**
 
@@ -311,7 +311,7 @@ Prework analysis (see tool output) classified every acceptance criterion and the
 
 ### Property 20: Reading a past period uses only reports at or before it
 
-*For any* `State` and *any* integer Reading_Period in range, `signalsAt` SHALL return a Signal list deeply equal to the one returned by `signalsAt` called on a `State` holding only the Accepted_Reports whose `period` is less than or equal to the Reading_Period; *for any* Reading_Period that is not an integer in `[0, Number.MAX_SAFE_INTEGER]` (including negative, fractional, NaN, Infinity, or non-numeric values), `signalsAt` SHALL return an empty list without throwing and without changing the `State`; *for any* valid Reading_Period with no Accepted_Report at or before it anywhere in the `State`, `signalsAt` SHALL return an empty list.
+*For any* `State` and *any* integer Reading_Period in range, `signalsAt` SHALL return a Signal list deeply equal to the one returned by `signalsAt` called on a comparison `State` built from the full `State`'s stored Accepted_Reports whose `period` is at or before the Reading_Period, in stored order (not from the raw input stream); *for any* Reading_Period that is not an integer in `[0, Number.MAX_SAFE_INTEGER]` (including negative, fractional, NaN, Infinity, or non-numeric values), `signalsAt` SHALL return an empty list without throwing and without changing the `State`; *for any* valid Reading_Period with no Accepted_Report at or before it anywhere in the `State`, `signalsAt` SHALL return an empty list.
 
 **Validates: Requirements 23.1, 23.2, 23.3, 23.4, 23.5**
 

@@ -196,6 +196,564 @@
         "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
         "timestamp": 1795911537547
       }
+    ],
+    "4.1 Implement `stockSignals` for `stockout` and `stockoutRisk`": [
+      {
+        "executionId": "bb3a14ce-14a7-42a6-82ae-a172cc97df81",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795911684188
+      },
+      {
+        "executionId": "bb3a14ce-14a7-42a6-82ae-a172cc97df81",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795911749351
+      }
+    ],
+    "4.2 Implement `silentSignal`": [
+      {
+        "executionId": "bb3a14ce-14a7-42a6-82ae-a172cc97df81",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795911750529
+      },
+      {
+        "executionId": "bb3a14ce-14a7-42a6-82ae-a172cc97df81",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795911805992
+      }
+    ],
+    "4.3 Implement `consumptionShiftSignal`": [
+      {
+        "executionId": "bb3a14ce-14a7-42a6-82ae-a172cc97df81",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795911806452
+      },
+      {
+        "executionId": "bb3a14ce-14a7-42a6-82ae-a172cc97df81",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795911862804
+      }
+    ],
+    "4.4 Implement `dataQualitySignal`": [
+      {
+        "executionId": "bb3a14ce-14a7-42a6-82ae-a172cc97df81",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795911863237
+      },
+      {
+        "executionId": "bb3a14ce-14a7-42a6-82ae-a172cc97df81",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795911878047
+      }
+    ],
+    "4.5 Implement `orderByUrgency`": [
+      {
+        "executionId": "bb3a14ce-14a7-42a6-82ae-a172cc97df81",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795911878766
+      },
+      {
+        "executionId": "bb3a14ce-14a7-42a6-82ae-a172cc97df81",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795911963611
+      }
+    ],
+    "4.6 Write unit tests in `src/core/signals.test.ts`": [
+      {
+        "executionId": "bb3a14ce-14a7-42a6-82ae-a172cc97df81",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795911963917
+      },
+      {
+        "executionId": "bb3a14ce-14a7-42a6-82ae-a172cc97df81",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795912049025
+      }
+    ],
+    "4.7 Run `npm test`, `npm run build` and `npm run lint`; all three must pass before moving on": [
+      {
+        "executionId": "bb3a14ce-14a7-42a6-82ae-a172cc97df81",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795912049924
+      },
+      {
+        "executionId": "bb3a14ce-14a7-42a6-82ae-a172cc97df81",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795912118033
+      }
+    ],
+    "4. Implement signals in `src/core/signals.ts`": [
+      {
+        "executionId": "bb3a14ce-14a7-42a6-82ae-a172cc97df81",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795912118506
+      }
+    ],
+    "5.1 Add `signalsAt(state, period, config?)` to `src/core/index.ts`": [
+      {
+        "executionId": "60dd5c99-b8ed-4060-8f03-b008abcc3535",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795912408294
+      },
+      {
+        "executionId": "60dd5c99-b8ed-4060-8f03-b008abcc3535",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795912513578
+      }
+    ],
+    "5.3 Run `npm test`, `npm run build` and `npm run lint`; all three must pass before moving on": [
+      {
+        "executionId": "60dd5c99-b8ed-4060-8f03-b008abcc3535",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795912514421
+      },
+      {
+        "executionId": "60dd5c99-b8ed-4060-8f03-b008abcc3535",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795912574664
+      }
+    ],
+    "5. Implement `signalsAt`": [
+      {
+        "executionId": "60dd5c99-b8ed-4060-8f03-b008abcc3535",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795912575021
+      }
+    ],
+    "6.1 Add `buildConfig(overrides)` to `src/core/config.ts`": [
+      {
+        "executionId": "60dd5c99-b8ed-4060-8f03-b008abcc3535",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795912575610
+      },
+      {
+        "executionId": "60dd5c99-b8ed-4060-8f03-b008abcc3535",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795912623785
+      }
+    ],
+    "6.2 Make `ingest` and `signalsAt` default their `config` argument to `defaultConfig`": [
+      {
+        "executionId": "60dd5c99-b8ed-4060-8f03-b008abcc3535",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795912624249
+      },
+      {
+        "executionId": "60dd5c99-b8ed-4060-8f03-b008abcc3535",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795912661711
+      }
+    ],
+    "6.4 Run `npm test`, `npm run build` and `npm run lint`; all three must pass before moving on": [
+      {
+        "executionId": "60dd5c99-b8ed-4060-8f03-b008abcc3535",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795912662423
+      },
+      {
+        "executionId": "60dd5c99-b8ed-4060-8f03-b008abcc3535",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795912714527
+      }
+    ],
+    "6. Implement `buildConfig`": [
+      {
+        "executionId": "60dd5c99-b8ed-4060-8f03-b008abcc3535",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795912714867
+      }
+    ],
+    "7.1 Create `src/core/arbitraries.ts` (test-only helper)": [
+      {
+        "executionId": "9f39c1da-4843-4664-9f7b-dc5a27042865",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795912780224
+      },
+      {
+        "executionId": "9f39c1da-4843-4664-9f7b-dc5a27042865",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795912892133
+      }
+    ],
+    "7.2 Write property test for invalid reports": [
+      {
+        "executionId": "9f39c1da-4843-4664-9f7b-dc5a27042865",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795912892845
+      },
+      {
+        "executionId": "9f39c1da-4843-4664-9f7b-dc5a27042865",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795912977322
+      }
+    ],
+    "7.3 Write property test for duplicates and out-of-order reports": [
+      {
+        "executionId": "9f39c1da-4843-4664-9f7b-dc5a27042865",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795912894371
+      },
+      {
+        "executionId": "9f39c1da-4843-4664-9f7b-dc5a27042865",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795912977944
+      }
+    ],
+    "7.4 Write property test for append and independence": [
+      {
+        "executionId": "9f39c1da-4843-4664-9f7b-dc5a27042865",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795912894825
+      },
+      {
+        "executionId": "9f39c1da-4843-4664-9f7b-dc5a27042865",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795912978198
+      }
+    ],
+    "7.5 Write property test for purity": [
+      {
+        "executionId": "9f39c1da-4843-4664-9f7b-dc5a27042865",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795912895741
+      },
+      {
+        "executionId": "9f39c1da-4843-4664-9f7b-dc5a27042865",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795912979113
+      }
+    ],
+    "7.6 Run `npm test`, `npm run build` and `npm run lint`; all three must pass before moving on": [
+      {
+        "executionId": "9f39c1da-4843-4664-9f7b-dc5a27042865",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795912979951
+      },
+      {
+        "executionId": "9f39c1da-4843-4664-9f7b-dc5a27042865",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795913144853
+      }
+    ],
+    "7. Property tests: validation, ingest and purity": [
+      {
+        "executionId": "9f39c1da-4843-4664-9f7b-dc5a27042865",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795913145257
+      }
+    ],
+    "8.1 Write property test for baseline updates": [
+      {
+        "executionId": "9f39c1da-4843-4664-9f7b-dc5a27042865",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795913156563
+      },
+      {
+        "executionId": "9f39c1da-4843-4664-9f7b-dc5a27042865",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795913266176
+      }
+    ],
+    "8.3 Write property test for warm-up": [
+      {
+        "executionId": "9f39c1da-4843-4664-9f7b-dc5a27042865",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795913157158
+      },
+      {
+        "executionId": "9f39c1da-4843-4664-9f7b-dc5a27042865",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795913267038
+      }
+    ],
+    "8.2 Write property test for `consumed`-only behaviour": [
+      {
+        "executionId": "9f39c1da-4843-4664-9f7b-dc5a27042865",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795913157460
+      },
+      {
+        "executionId": "9f39c1da-4843-4664-9f7b-dc5a27042865",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795913266480
+      }
+    ],
+    "8.4 Write property test for the breach test": [
+      {
+        "executionId": "9f39c1da-4843-4664-9f7b-dc5a27042865",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795913157769
+      },
+      {
+        "executionId": "9f39c1da-4843-4664-9f7b-dc5a27042865",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795913267696
+      }
+    ],
+    "8.5 Write property test for censored reports": [
+      {
+        "executionId": "9f39c1da-4843-4664-9f7b-dc5a27042865",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795913158391
+      },
+      {
+        "executionId": "9f39c1da-4843-4664-9f7b-dc5a27042865",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795913268784
+      }
+    ],
+    "8.6 Write property test for breach run and classification": [
+      {
+        "executionId": "9f39c1da-4843-4664-9f7b-dc5a27042865",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795913269847
+      },
+      {
+        "executionId": "3dbd3088-b0d4-45ae-917c-35a84d905706",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795976100512
+      }
+    ],
+    "8.7 Write property test for transient spikes": [
+      {
+        "executionId": "9f39c1da-4843-4664-9f7b-dc5a27042865",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795913271115
+      },
+      {
+        "executionId": "9f39c1da-4843-4664-9f7b-dc5a27042865",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795913395811
+      }
+    ],
+    "8.8 Write property test for the shift reset": [
+      {
+        "executionId": "9f39c1da-4843-4664-9f7b-dc5a27042865",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795913272169
+      },
+      {
+        "executionId": "9f39c1da-4843-4664-9f7b-dc5a27042865",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795913396280
+      }
+    ],
+    "8.9 Write property test for the forecast": [
+      {
+        "executionId": "9f39c1da-4843-4664-9f7b-dc5a27042865",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795913272721
+      },
+      {
+        "executionId": "9f39c1da-4843-4664-9f7b-dc5a27042865",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795913396868
+      }
+    ],
+    "8.10 Write property test for periods of stock": [
+      {
+        "executionId": "9f39c1da-4843-4664-9f7b-dc5a27042865",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795913273505
+      },
+      {
+        "executionId": "9f39c1da-4843-4664-9f7b-dc5a27042865",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795913397270
+      }
+    ],
+    "9.2 Write property test for stockout and stockoutRisk, with a changing baseline": [
+      {
+        "executionId": "50737207-0bfe-4199-ae16-d86808f29af5",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795913491297
+      },
+      {
+        "executionId": "50737207-0bfe-4199-ae16-d86808f29af5",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795913612304
+      }
+    ],
+    "9.1 Write property test for signal shape and unique keys": [
+      {
+        "executionId": "50737207-0bfe-4199-ae16-d86808f29af5",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795913491674
+      },
+      {
+        "executionId": "50737207-0bfe-4199-ae16-d86808f29af5",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795913611403
+      }
+    ],
+    "9.3 Write property test for silence": [
+      {
+        "executionId": "50737207-0bfe-4199-ae16-d86808f29af5",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795913491998
+      },
+      {
+        "executionId": "50737207-0bfe-4199-ae16-d86808f29af5",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795913612840
+      }
+    ],
+    "9.4 Write property test for consumption shift": [
+      {
+        "executionId": "50737207-0bfe-4199-ae16-d86808f29af5",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795913492557
+      },
+      {
+        "executionId": "50737207-0bfe-4199-ae16-d86808f29af5",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795913614339
+      }
+    ],
+    "9.5 Write property test for data quality": [
+      {
+        "executionId": "50737207-0bfe-4199-ae16-d86808f29af5",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795913492973
+      },
+      {
+        "executionId": "50737207-0bfe-4199-ae16-d86808f29af5",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795913615010
+      }
+    ],
+    "9.6 Write property test for ordering": [
+      {
+        "executionId": "50737207-0bfe-4199-ae16-d86808f29af5",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795913616488
+      },
+      {
+        "executionId": "50737207-0bfe-4199-ae16-d86808f29af5",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795913721148
+      }
+    ],
+    "9.7 Write property test for reading a past period": [
+      {
+        "executionId": "50737207-0bfe-4199-ae16-d86808f29af5",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795913617321
+      },
+      {
+        "executionId": "3dbd3088-b0d4-45ae-917c-35a84d905706",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795976100762
+      }
+    ],
+    "9.8 Write property test for replay equivalence": [
+      {
+        "executionId": "50737207-0bfe-4199-ae16-d86808f29af5",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795913617899
+      },
+      {
+        "executionId": "50737207-0bfe-4199-ae16-d86808f29af5",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795913721709
+      }
+    ],
+    "10.1 Write property test for `buildConfig`": [
+      {
+        "executionId": "9deacd4c-4513-40ae-95af-8558710edf23",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795913780599
+      },
+      {
+        "executionId": "9deacd4c-4513-40ae-95af-8558710edf23",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795913859486
+      }
+    ],
+    "10.4 Final check: run `npm test`, `npm run build` and `npm run lint`; all three must pass": [
+      {
+        "executionId": "9deacd4c-4513-40ae-95af-8558710edf23",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795913860456
+      },
+      {
+        "executionId": "3dbd3088-b0d4-45ae-917c-35a84d905706",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795975359884
+      },
+      {
+        "executionId": "3dbd3088-b0d4-45ae-917c-35a84d905706",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795976211422
+      }
+    ],
+    "10.2 Write a source-scan test in `src/core/purity.test.ts`": [
+      {
+        "executionId": "3dbd3088-b0d4-45ae-917c-35a84d905706",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795975626400
+      },
+      {
+        "executionId": "3dbd3088-b0d4-45ae-917c-35a84d905706",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795976101991
+      }
+    ],
+    "5.2 Write integration tests in `src/core/index.test.ts`": [
+      {
+        "executionId": "3dbd3088-b0d4-45ae-917c-35a84d905706",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795975626817
+      },
+      {
+        "executionId": "3dbd3088-b0d4-45ae-917c-35a84d905706",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795976101375
+      }
+    ],
+    "8.11 Run `npm test`, `npm run build` and `npm run lint`; all three must pass before moving on": [
+      {
+        "executionId": "3dbd3088-b0d4-45ae-917c-35a84d905706",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795976183458
+      },
+      {
+        "executionId": "3dbd3088-b0d4-45ae-917c-35a84d905706",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795976209369
+      }
+    ],
+    "9.9 Run `npm test`, `npm run build` and `npm run lint`; all three must pass before moving on": [
+      {
+        "executionId": "3dbd3088-b0d4-45ae-917c-35a84d905706",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795976184706
+      },
+      {
+        "executionId": "3dbd3088-b0d4-45ae-917c-35a84d905706",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795976210597
+      }
+    ],
+    "8. Property tests: filter": [
+      {
+        "executionId": "3dbd3088-b0d4-45ae-917c-35a84d905706",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795976209872
+      }
+    ],
+    "9. Property tests: signals and `signalsAt`": [
+      {
+        "executionId": "3dbd3088-b0d4-45ae-917c-35a84d905706",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795976210886
+      }
+    ],
+    "10. Property tests: config, source constraints, suite limits": [
+      {
+        "executionId": "3dbd3088-b0d4-45ae-917c-35a84d905706",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795976211736
+      }
     ]
   }
 }

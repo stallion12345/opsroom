@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { emptyState, ingest } from './index'
+import { emptyState, ingest, signalsAt } from './index'
 import type { ReportEvent, State } from './types'
 
 const rep = (over: Partial<ReportEvent> = {}): ReportEvent => ({
@@ -95,5 +95,76 @@ describe('ingest', () => {
     expect(stored?.stockOnHand).toBe(100)
     expect(stored?.consumed).toBe(10)
     expect(stored).not.toBe(r)
+  })
+})
+
+describe('ingest + signalsAt', () => {
+  it('worked example: stockout risk then consumption shift at period 10', () => {
+    const consumed = [10, 10, 10, 10, 10, 10, 10, 14, 15, 16]
+    const stock = [195, 185, 175, 165, 155, 145, 135, 121, 106, 90]
+    let state = emptyState()
+    for (let i = 0; i < 10; i++) {
+      state = ingest(
+        state,
+        rep({ period: i + 1, consumed: consumed[i], stockOnHand: stock[i], received: 0 }),
+      )
+    }
+    for (let p = 1; p <= 9; p++) {
+      expect(signalsAt(state, p)).toEqual([])
+    }
+    expect(signalsAt(state, 10)).toEqual([
+      {
+        facilityId: 'F1',
+        commodityId: 'C1',
+        kind: 'stockoutRisk',
+        tier: 'action',
+        periodsOfStock: 6,
+        raisedPeriod: 10,
+      },
+      {
+        facilityId: 'F1',
+        commodityId: 'C1',
+        kind: 'consumptionShift',
+        tier: 'advisory',
+        periodsOfStock: 6,
+        raisedPeriod: 10,
+      },
+    ])
+  })
+
+  it('wires two series: one stocks out, the other goes silent', () => {
+    let state = emptyState()
+    state = ingest(state, rep({ facilityId: 'F1', period: 1, stockOnHand: 20, consumed: 10 }))
+    state = ingest(state, rep({ facilityId: 'F2', period: 1, stockOnHand: 100, consumed: 10 }))
+    state = ingest(state, rep({ facilityId: 'F1', period: 2, stockOnHand: 10, consumed: 10 }))
+    state = ingest(state, rep({ facilityId: 'F1', period: 3, stockOnHand: 0, consumed: 10 }))
+    state = ingest(state, rep({ facilityId: 'F1', period: 4, stockOnHand: 0, consumed: 0 }))
+    state = ingest(state, rep({ facilityId: 'F1', period: 5, stockOnHand: 0, consumed: 0 }))
+    const out = signalsAt(state, 5)
+    const f1 = out.filter((s) => s.facilityId === 'F1')
+    const f2 = out.filter((s) => s.facilityId === 'F2')
+    expect(f1.some((s) => s.kind === 'stockout')).toBe(true)
+    expect(f2.some((s) => s.kind === 'silent')).toBe(true)
+    expect(out.length).toBeGreaterThan(0)
+    const firstF2 = out.findIndex((s) => s.facilityId === 'F2')
+    const firstF1 = out.findIndex((s) => s.facilityId === 'F1')
+    expect(firstF1).toBeGreaterThanOrEqual(0)
+    expect(firstF2).toBeGreaterThanOrEqual(0)
+    expect(firstF1).toBeLessThan(firstF2)
+  })
+
+  it('returns [] for an invalid Reading_Period and leaves state unchanged', () => {
+    const state = ingest(emptyState(), rep())
+    const before = snapshot(state)
+    for (const p of [NaN, -1, 2.5]) {
+      expect(signalsAt(state, p)).toEqual([])
+      expect(state).toEqual(before)
+    }
+  })
+
+  it('returns [] for a Reading_Period before any report', () => {
+    const state = ingest(emptyState(), rep({ period: 5 }))
+    expect(signalsAt(state, 4)).toEqual([])
+    expect(signalsAt(state, 0)).toEqual([])
   })
 })

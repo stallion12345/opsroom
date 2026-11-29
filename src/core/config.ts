@@ -60,3 +60,11 @@ export function validateConfig(config: Config): void {
     }
   }
 }
+
+// Merges overrides over defaultConfig into a new object and validates it.
+// Throws (via validateConfig) naming the first invalid field.
+export const buildConfig = (overrides: Partial<Config> = {}): Config => {
+  const merged: Config = { ...defaultConfig, ...overrides }
+  validateConfig(merged)
+  return merged
+}
