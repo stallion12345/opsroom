@@ -117,6 +117,85 @@
         "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
         "timestamp": 1795910390178
       }
+    ],
+    "2.2 Write unit tests in `src/core/index.test.ts`": [
+      {
+        "executionId": "149fccb5-8a40-4fa0-9b85-b995a9aa5f6a",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795911073476
+      },
+      {
+        "executionId": "149fccb5-8a40-4fa0-9b85-b995a9aa5f6a",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795911193485
+      }
+    ],
+    "3.1 Implement `emptySeries` and `stepSeries`": [
+      {
+        "executionId": "149fccb5-8a40-4fa0-9b85-b995a9aa5f6a",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795911250982
+      },
+      {
+        "executionId": "149fccb5-8a40-4fa0-9b85-b995a9aa5f6a",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795911311814
+      }
+    ],
+    "3.2 Implement `replaySeriesAt`, `forecastConsumption` and `periodsOfStock`": [
+      {
+        "executionId": "149fccb5-8a40-4fa0-9b85-b995a9aa5f6a",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795911312405
+      },
+      {
+        "executionId": "149fccb5-8a40-4fa0-9b85-b995a9aa5f6a",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795911358435
+      }
+    ],
+    "3.3 Wire `stepSeries` into `ingest` in `src/core/index.ts`": [
+      {
+        "executionId": "149fccb5-8a40-4fa0-9b85-b995a9aa5f6a",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795911359102
+      },
+      {
+        "executionId": "149fccb5-8a40-4fa0-9b85-b995a9aa5f6a",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795911428142
+      }
+    ],
+    "3.5 Write the worked-example unit test in `src/core/filter.test.ts`": [
+      {
+        "executionId": "149fccb5-8a40-4fa0-9b85-b995a9aa5f6a",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795911434819
+      },
+      {
+        "executionId": "149fccb5-8a40-4fa0-9b85-b995a9aa5f6a",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795911484398
+      }
+    ],
+    "3.6 Run `npm test`, `npm run build` and `npm run lint`; all three must pass before moving on": [
+      {
+        "executionId": "149fccb5-8a40-4fa0-9b85-b995a9aa5f6a",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795911485105
+      },
+      {
+        "executionId": "149fccb5-8a40-4fa0-9b85-b995a9aa5f6a",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795911537148
+      }
+    ],
+    "3. Implement the filter in `src/core/filter.ts`": [
+      {
+        "executionId": "149fccb5-8a40-4fa0-9b85-b995a9aa5f6a",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795911537547
+      }
     ]
   }
 }

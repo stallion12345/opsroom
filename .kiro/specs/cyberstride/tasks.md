@@ -42,13 +42,13 @@ Requirement N is written RN. Property N refers to the numbered properties in des
     - Otherwise append the report to a new Series and return a new `State`, leaving other Series untouched and never mutating the inputs
     - Baseline, breach run and class stay at their initial values until task 3 wires in the filter
     - _Requirements: R1.4, R1.5, R2.1, R2.2, R2.3, R2.4, R3.1, R3.2, R3.3, R3.4, R24.2_
-  - [ ]* 2.2 Write unit tests in `src/core/index.test.ts`
+  - [x]* 2.2 Write unit tests in `src/core/index.test.ts`
     - Examples: invalid report leaves the state unchanged, duplicate period ignored, a new Series created, other Series unchanged, input not mutated
     - _Requirements: R1.5, R2.1, R2.2, R2.4, R3.2, R3.3, R24.2_
   - [x] 2.3 Run `npm test`, `npm run build` and `npm run lint`; all three must pass before moving on
 
-- [ ] 3. Implement the filter in `src/core/filter.ts`
-  - [ ] 3.1 Implement `emptySeries` and `stepSeries`
+- [x] 3. Implement the filter in `src/core/filter.ts`
+  - [x] 3.1 Implement `emptySeries` and `stepSeries`
     - First non-censored report seeds the Baseline (mean = `consumed`, variance = 0)
     - EWMA update: `delta = consumed - mean`, `mean += alpha * delta`, `variance = (1 - alpha) * (variance + alpha * delta^2)`
     - Test the breach against the pre-report Baseline using Effective_Sd = max(sd, `minSd`), from `consumed` only
@@ -57,18 +57,27 @@ Requirement N is written RN. Property N refers to the numbered properties in des
     - Breach run and class transitions, with a frozen Baseline while the run is at least 1
     - On reaching `persistK`: reset the Baseline mean to the run mean, variance to 0, then clear `breachRun`, and emit a shift event
     - _Requirements: R4.1, R4.2, R4.3, R4.4, R5.1, R5.2, R5.3, R5.4, R6.1, R6.2, R6.3, R6.4, R6.5, R7.1, R7.2, R7.3, R7.4, R7.5, R7.6, R8.1, R8.2, R8.3, R9.1, R9.2, R9.3, R10.1, R10.2, R10.3, R10.4, R10.5, R10.6, R11.1, R11.2, R11.3, R11.4, R11.5, R11.6, R12.1, R12.2, R12.3, R13.1, R13.2, R13.3, R13.4_
-  - [ ] 3.2 Implement `replaySeriesAt`, `forecastConsumption` and `periodsOfStock`
+  - [x] 3.2 Implement `replaySeriesAt`, `forecastConsumption` and `periodsOfStock`
     - `replaySeriesAt` folds `stepSeries` over the stored reports at or before a period
     - Forecast is max of Baseline mean, run mean (when the run is 1 or more) and `minConsumption`; `minConsumption` when there is no Baseline
     - `periodsOfStock` is `stockOnHand` divided by forecast, with no rounding, exactly 0 at zero stock, and null with no report
     - _Requirements: R14.1, R14.2, R14.3, R14.4, R15.1, R15.2, R15.3, R15.4, R15.5, R15.6, R23.1_
-  - [ ] 3.3 Wire `stepSeries` into `ingest` in `src/core/index.ts`
+  - [x] 3.3 Wire `stepSeries` into `ingest` in `src/core/index.ts`
     - Accepted reports now update the Baseline, breach run, class and shift bookkeeping
     - _Requirements: R3.2, R3.4, R19.5, R24.4_
   - [ ]* 3.4 Write unit tests in `src/core/filter.test.ts`
     - Worked examples: first report seeds the Baseline; flat series floored by `minSd`; one breach then a non-breach returns to `normal`; `persistK` breaches confirm `structuralShift` and reset the Baseline; a censored report mid-run changes nothing; forecast and `periodsOfStock` values
     - _Requirements: R4, R6, R7, R9, R11, R13, R14, R15_
-  - [ ] 3.5 Run `npm test`, `npm run build` and `npm run lint`; all three must pass before moving on
+  - [x] 3.5 Write the worked-example unit test in `src/core/filter.test.ts`
+    - Default config, one Series, `received` 0 in every report, balanced stock, reports 1 to 10 at periods 1 to 10
+    - `consumed`: 10, 10, 10, 10, 10, 10, 10, 14, 15, 16; `stockOnHand`: 195, 185, 175, 165, 155, 145, 135, 121, 106, 90
+    - Reports 1 to 7: warm-up, no breach, `breachRun` 0
+    - Reports 8 and 9: Breach, `breachRun` 1 then 2, Series_Class `transientSpike`, no shift event
+    - Report 10: confirms `structuralShift` (shift event at period 10), Baseline mean reset to 15 and variance 0, Forecast_Consumption 15, Periods_Of_Stock 6, which is below `leadTimePeriods` (the stockoutRisk condition)
+    - The signal-level checks (no signal for reports 1 to 9, a `consumptionShift` Signal and a `stockoutRisk` Signal raised at period 10) are added to this test in task 5, once `signalsAt` exists
+    - If the filter gives a different result, report the difference and do not change the test to match
+    - _Requirements: R4.1, R4.2, R5.2, R6.1, R7.1, R10.1, R11.2, R13.1, R13.2, R13.3, R14.2, R15.1, R17.2, R19.1_
+  - [x] 3.6 Run `npm test`, `npm run build` and `npm run lint`; all three must pass before moving on
 
 - [ ] 4. Implement signals in `src/core/signals.ts`
   - [ ] 4.1 Implement `stockSignals` for `stockout` and `stockoutRisk`
@@ -102,6 +111,7 @@ Requirement N is written RN. Property N refers to the numbered properties in des
     - _Requirements: R16.1, R16.6, R21.1, R22.5, R23.1, R23.2, R23.3, R23.4, R23.5, R24.1, R24.2_
   - [ ]* 5.2 Write integration tests in `src/core/index.test.ts`
     - A short multi-period scenario wiring `ingest` and `signalsAt`, an invalid Reading_Period, and a Reading_Period before any report
+    - Extend the task 3.5 worked example with the signal-level checks: no Signal at periods 1 to 9; at period 10 a `consumptionShift` Signal and a `stockoutRisk` Signal, each with `raisedPeriod` 10 and `periodsOfStock` 6
     - _Requirements: R23.3, R23.4, R23.5_
   - [ ] 5.3 Run `npm test`, `npm run build` and `npm run lint`; all three must pass before moving on
 
@@ -237,50 +247,51 @@ Requirement N is written RN. Property N refers to the numbered properties in des
     { "id": 10, "tasks": ["3.3"] },
     { "id": 11, "tasks": ["3.4"] },
     { "id": 12, "tasks": ["3.5"] },
-    { "id": 13, "tasks": ["4.1"] },
-    { "id": 14, "tasks": ["4.2"] },
-    { "id": 15, "tasks": ["4.3"] },
-    { "id": 16, "tasks": ["4.4"] },
-    { "id": 17, "tasks": ["4.5"] },
-    { "id": 18, "tasks": ["4.6"] },
-    { "id": 19, "tasks": ["4.7"] },
-    { "id": 20, "tasks": ["5.1"] },
-    { "id": 21, "tasks": ["5.2"] },
-    { "id": 22, "tasks": ["5.3"] },
-    { "id": 23, "tasks": ["6.1"] },
-    { "id": 24, "tasks": ["6.2"] },
-    { "id": 25, "tasks": ["6.3"] },
-    { "id": 26, "tasks": ["6.4"] },
-    { "id": 27, "tasks": ["7.1"] },
-    { "id": 28, "tasks": ["7.2"] },
-    { "id": 29, "tasks": ["7.3"] },
-    { "id": 30, "tasks": ["7.4"] },
-    { "id": 31, "tasks": ["7.5"] },
-    { "id": 32, "tasks": ["7.6"] },
-    { "id": 33, "tasks": ["8.1"] },
-    { "id": 34, "tasks": ["8.2"] },
-    { "id": 35, "tasks": ["8.3"] },
-    { "id": 36, "tasks": ["8.4"] },
-    { "id": 37, "tasks": ["8.5"] },
-    { "id": 38, "tasks": ["8.6"] },
-    { "id": 39, "tasks": ["8.7"] },
-    { "id": 40, "tasks": ["8.8"] },
-    { "id": 41, "tasks": ["8.9"] },
-    { "id": 42, "tasks": ["8.10"] },
-    { "id": 43, "tasks": ["8.11"] },
-    { "id": 44, "tasks": ["9.1"] },
-    { "id": 45, "tasks": ["9.2"] },
-    { "id": 46, "tasks": ["9.3"] },
-    { "id": 47, "tasks": ["9.4"] },
-    { "id": 48, "tasks": ["9.5"] },
-    { "id": 49, "tasks": ["9.6"] },
-    { "id": 50, "tasks": ["9.7"] },
-    { "id": 51, "tasks": ["9.8"] },
-    { "id": 52, "tasks": ["9.9"] },
-    { "id": 53, "tasks": ["10.1"] },
-    { "id": 54, "tasks": ["10.2"] },
-    { "id": 55, "tasks": ["10.3"] },
-    { "id": 56, "tasks": ["10.4"] }
+    { "id": 13, "tasks": ["3.6"] },
+    { "id": 14, "tasks": ["4.1"] },
+    { "id": 15, "tasks": ["4.2"] },
+    { "id": 16, "tasks": ["4.3"] },
+    { "id": 17, "tasks": ["4.4"] },
+    { "id": 18, "tasks": ["4.5"] },
+    { "id": 19, "tasks": ["4.6"] },
+    { "id": 20, "tasks": ["4.7"] },
+    { "id": 21, "tasks": ["5.1"] },
+    { "id": 22, "tasks": ["5.2"] },
+    { "id": 23, "tasks": ["5.3"] },
+    { "id": 24, "tasks": ["6.1"] },
+    { "id": 25, "tasks": ["6.2"] },
+    { "id": 26, "tasks": ["6.3"] },
+    { "id": 27, "tasks": ["6.4"] },
+    { "id": 28, "tasks": ["7.1"] },
+    { "id": 29, "tasks": ["7.2"] },
+    { "id": 30, "tasks": ["7.3"] },
+    { "id": 31, "tasks": ["7.4"] },
+    { "id": 32, "tasks": ["7.5"] },
+    { "id": 33, "tasks": ["7.6"] },
+    { "id": 34, "tasks": ["8.1"] },
+    { "id": 35, "tasks": ["8.2"] },
+    { "id": 36, "tasks": ["8.3"] },
+    { "id": 37, "tasks": ["8.4"] },
+    { "id": 38, "tasks": ["8.5"] },
+    { "id": 39, "tasks": ["8.6"] },
+    { "id": 40, "tasks": ["8.7"] },
+    { "id": 41, "tasks": ["8.8"] },
+    { "id": 42, "tasks": ["8.9"] },
+    { "id": 43, "tasks": ["8.10"] },
+    { "id": 44, "tasks": ["8.11"] },
+    { "id": 45, "tasks": ["9.1"] },
+    { "id": 46, "tasks": ["9.2"] },
+    { "id": 47, "tasks": ["9.3"] },
+    { "id": 48, "tasks": ["9.4"] },
+    { "id": 49, "tasks": ["9.5"] },
+    { "id": 50, "tasks": ["9.6"] },
+    { "id": 51, "tasks": ["9.7"] },
+    { "id": 52, "tasks": ["9.8"] },
+    { "id": 53, "tasks": ["9.9"] },
+    { "id": 54, "tasks": ["10.1"] },
+    { "id": 55, "tasks": ["10.2"] },
+    { "id": 56, "tasks": ["10.3"] },
+    { "id": 57, "tasks": ["10.4"] }
   ]
 }
 ```
