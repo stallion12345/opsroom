@@ -1,0 +1,470 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Create `scripts/time-one-seed.bench.ts`": [
+      {
+        "executionId": "f004ce46-0ef5-4c64-950a-f0a1654539f4",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795978136918
+      },
+      {
+        "executionId": "f004ce46-0ef5-4c64-950a-f0a1654539f4",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795978270675
+      }
+    ],
+    "1.2 Run `npx vitest bench --run scripts/time-one-seed.bench.ts` and record the result": [
+      {
+        "executionId": "f004ce46-0ef5-4c64-950a-f0a1654539f4",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795978271547
+      },
+      {
+        "executionId": "f004ce46-0ef5-4c64-950a-f0a1654539f4",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795978365853
+      }
+    ],
+    "1.3 Check `npm run lint` and `npm run build` with the new `scripts/` file, and report (design Open Questions 1 and 2)": [
+      {
+        "executionId": "f004ce46-0ef5-4c64-950a-f0a1654539f4",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795978366124
+      },
+      {
+        "executionId": "f004ce46-0ef5-4c64-950a-f0a1654539f4",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795978524215
+      }
+    ],
+    "1.4 Run `npm test`, `npm run build` and `npm run lint`; all three must pass, or any failure caused by the `scripts/` file must be reported in the measurement report": [
+      {
+        "executionId": "f004ce46-0ef5-4c64-950a-f0a1654539f4",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795978525149
+      },
+      {
+        "executionId": "f004ce46-0ef5-4c64-950a-f0a1654539f4",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795978566691
+      }
+    ],
+    "1.5 STOP and present the measurement report to the user": [
+      {
+        "executionId": "f004ce46-0ef5-4c64-950a-f0a1654539f4",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795978567180
+      },
+      {
+        "executionId": "f004ce46-0ef5-4c64-950a-f0a1654539f4",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795978605317
+      }
+    ],
+    "1. Timing run of one seed evaluation on the default grid (stop for user review)": [
+      {
+        "executionId": "f004ce46-0ef5-4c64-950a-f0a1654539f4",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795978605630
+      }
+    ],
+    "2.1 Create `src/synth/config.ts`": [
+      {
+        "executionId": "ff53cbf2-3bf3-4190-80be-48f5f9abf5ec",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795978705706
+      },
+      {
+        "executionId": "ff53cbf2-3bf3-4190-80be-48f5f9abf5ec",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795978800303
+      }
+    ],
+    "2.2 Create `src/synth/rng.ts`": [
+      {
+        "executionId": "ff53cbf2-3bf3-4190-80be-48f5f9abf5ec",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795978705932
+      },
+      {
+        "executionId": "ff53cbf2-3bf3-4190-80be-48f5f9abf5ec",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795978801022
+      }
+    ],
+    "2.4 Run `npm test`, `npm run build` and `npm run lint`; all three must pass before moving on": [
+      {
+        "executionId": "ff53cbf2-3bf3-4190-80be-48f5f9abf5ec",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795978801654
+      },
+      {
+        "executionId": "ff53cbf2-3bf3-4190-80be-48f5f9abf5ec",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795978852447
+      }
+    ],
+    "2. Synth config, validator and rng": [
+      {
+        "executionId": "ff53cbf2-3bf3-4190-80be-48f5f9abf5ec",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795978852664
+      }
+    ],
+    "3.1 Create `src/synth/validate.ts` and the first version of `src/synth/generate.ts` (no faults yet)": [
+      {
+        "executionId": "ff53cbf2-3bf3-4190-80be-48f5f9abf5ec",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795978853137
+      },
+      {
+        "executionId": "ff53cbf2-3bf3-4190-80be-48f5f9abf5ec",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795979055460
+      }
+    ],
+    "3.2 Write property test for determinism and distinctness in `src/synth/generate.property.test.ts`": [
+      {
+        "executionId": "ff53cbf2-3bf3-4190-80be-48f5f9abf5ec",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795979055659
+      },
+      {
+        "executionId": "ff53cbf2-3bf3-4190-80be-48f5f9abf5ec",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795979102593
+      }
+    ],
+    "3.3 Write property test for valid and balanced reports in `src/synth/generate.property.test.ts`": [
+      {
+        "executionId": "ff53cbf2-3bf3-4190-80be-48f5f9abf5ec",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795979102971
+      },
+      {
+        "executionId": "ff53cbf2-3bf3-4190-80be-48f5f9abf5ec",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795979174480
+      }
+    ],
+    "3.5 Run `npm test`, `npm run build` and `npm run lint`; all three must pass before moving on": [
+      {
+        "executionId": "ff53cbf2-3bf3-4190-80be-48f5f9abf5ec",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795979175375
+      },
+      {
+        "executionId": "ff53cbf2-3bf3-4190-80be-48f5f9abf5ec",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795979398157
+      }
+    ],
+    "3. Roster and base generation (noise, periodic resupply, balance)": [
+      {
+        "executionId": "ff53cbf2-3bf3-4190-80be-48f5f9abf5ec",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795979398483
+      }
+    ],
+    "4.1 Create `src/synth/faults.ts` with `chooseFaultSeries`": [
+      {
+        "executionId": "ff53cbf2-3bf3-4190-80be-48f5f9abf5ec",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795979398815
+      },
+      {
+        "executionId": "ff53cbf2-3bf3-4190-80be-48f5f9abf5ec",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795979447050
+      }
+    ],
+    "4.2 Implement `injectSurge` and `injectSpike` in `src/synth/faults.ts`": [
+      {
+        "executionId": "ff53cbf2-3bf3-4190-80be-48f5f9abf5ec",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795979447790
+      },
+      {
+        "executionId": "ff53cbf2-3bf3-4190-80be-48f5f9abf5ec",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795979647463
+      }
+    ],
+    "4.3 Implement `injectDelayedResupply` and `injectSilentFacility` in `src/synth/faults.ts`": [
+      {
+        "executionId": "ff53cbf2-3bf3-4190-80be-48f5f9abf5ec",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795979647675
+      },
+      {
+        "executionId": "ff53cbf2-3bf3-4190-80be-48f5f9abf5ec",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795979697731
+      }
+    ],
+    "4.4 Wire the four injectors and `chooseFaultSeries` into `generate` in `src/synth/generate.ts`": [
+      {
+        "executionId": "ff53cbf2-3bf3-4190-80be-48f5f9abf5ec",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795979698150
+      },
+      {
+        "executionId": "ff53cbf2-3bf3-4190-80be-48f5f9abf5ec",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795979891545
+      }
+    ],
+    "4.6 Run `npm test`, `npm run build` and `npm run lint`; all three must pass before moving on": [
+      {
+        "executionId": "ff53cbf2-3bf3-4190-80be-48f5f9abf5ec",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795979891802
+      },
+      {
+        "executionId": "ff53cbf2-3bf3-4190-80be-48f5f9abf5ec",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795980010549
+      }
+    ],
+    "4. Fault injection": [
+      {
+        "executionId": "ff53cbf2-3bf3-4190-80be-48f5f9abf5ec",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795980010969
+      }
+    ],
+    "5.1 Write property test for fault label consistency in `src/synth/faults.property.test.ts`": [
+      {
+        "executionId": "ff53cbf2-3bf3-4190-80be-48f5f9abf5ec",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795980011179
+      },
+      {
+        "executionId": "ff53cbf2-3bf3-4190-80be-48f5f9abf5ec",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795980168744
+      }
+    ],
+    "5.3 Write property test that Cyberstride accepts every Report in `src/synth/generate.property.test.ts`": [
+      {
+        "executionId": "ff53cbf2-3bf3-4190-80be-48f5f9abf5ec",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795980054181
+      },
+      {
+        "executionId": "ff53cbf2-3bf3-4190-80be-48f5f9abf5ec",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795980167635
+      }
+    ],
+    "5.2 Write property test for clean and spike series and the fault partition in `src/synth/faults.property.test.ts`": [
+      {
+        "executionId": "ff53cbf2-3bf3-4190-80be-48f5f9abf5ec",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795980169862
+      },
+      {
+        "executionId": "ff53cbf2-3bf3-4190-80be-48f5f9abf5ec",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795980334202
+      }
+    ],
+    "5.4 Run `npm test`, `npm run build` and `npm run lint`; all three must pass before moving on": [
+      {
+        "executionId": "ff53cbf2-3bf3-4190-80be-48f5f9abf5ec",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795980335264
+      },
+      {
+        "executionId": "ff53cbf2-3bf3-4190-80be-48f5f9abf5ec",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795980494038
+      }
+    ],
+    "5. Label consistency and Cyberstride acceptance": [
+      {
+        "executionId": "ff53cbf2-3bf3-4190-80be-48f5f9abf5ec",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795980494523
+      }
+    ],
+    "6.1 Create `src/synth/naive.ts` with `naiveFlagsAt(dataset, period, config)`": [
+      {
+        "executionId": "2acd86dd-142e-4bbd-b4a4-71c296122f4f",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795980595664
+      },
+      {
+        "executionId": "2acd86dd-142e-4bbd-b4a4-71c296122f4f",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795980629517
+      }
+    ],
+    "6.2 Write property test for past-only reading in `src/synth/naive.property.test.ts`": [
+      {
+        "executionId": "2acd86dd-142e-4bbd-b4a4-71c296122f4f",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795980628697
+      },
+      {
+        "executionId": "2acd86dd-142e-4bbd-b4a4-71c296122f4f",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795980707292
+      }
+    ],
+    "6.4 Run `npm test`, `npm run build` and `npm run lint`; all three must pass before moving on": [
+      {
+        "executionId": "2acd86dd-142e-4bbd-b4a4-71c296122f4f",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795980706763
+      },
+      {
+        "executionId": "c708fea9-96e5-47f4-ad59-bfe7dfa2c1e7",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795981549551
+      }
+    ],
+    "6. Naive dashboard": [
+      {
+        "executionId": "c708fea9-96e5-47f4-ad59-bfe7dfa2c1e7",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795981549899
+      }
+    ],
+    "7.1 Create `src/synth/evaluate.ts` with `evaluateSeed(dataset, coreConfig, synthConfig)`": [
+      {
+        "executionId": "c708fea9-96e5-47f4-ad59-bfe7dfa2c1e7",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795981550480
+      },
+      {
+        "executionId": "c708fea9-96e5-47f4-ad59-bfe7dfa2c1e7",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795981703232
+      }
+    ],
+    "7.3 Write property test for harness purity and reproducibility in `src/synth/evaluate.property.test.ts`": [
+      {
+        "executionId": "c708fea9-96e5-47f4-ad59-bfe7dfa2c1e7",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795981705293
+      },
+      {
+        "executionId": "c708fea9-96e5-47f4-ad59-bfe7dfa2c1e7",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795981752077
+      }
+    ],
+    "7.4 Run `npm test`, `npm run build` and `npm run lint`; all three must pass before moving on": [
+      {
+        "executionId": "c708fea9-96e5-47f4-ad59-bfe7dfa2c1e7",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795981752871
+      },
+      {
+        "executionId": "c708fea9-96e5-47f4-ad59-bfe7dfa2c1e7",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795981834120
+      },
+      {
+        "executionId": "c708fea9-96e5-47f4-ad59-bfe7dfa2c1e7",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795981971393
+      }
+    ],
+    "8.1 Create `src/synth/tune.ts` with `buildCandidateGrid` and `tune`": [
+      {
+        "executionId": "c708fea9-96e5-47f4-ad59-bfe7dfa2c1e7",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795981832983
+      },
+      {
+        "executionId": "c708fea9-96e5-47f4-ad59-bfe7dfa2c1e7",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795981847841
+      },
+      {
+        "executionId": "c708fea9-96e5-47f4-ad59-bfe7dfa2c1e7",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795981972163
+      },
+      {
+        "executionId": "a2df2e24-b181-4e54-b0aa-1525fe44a8ef",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795982123435
+      },
+      {
+        "executionId": "a2df2e24-b181-4e54-b0aa-1525fe44a8ef",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795982152987
+      }
+    ],
+    "7. Evaluate one seed": [
+      {
+        "executionId": "c708fea9-96e5-47f4-ad59-bfe7dfa2c1e7",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795981834403
+      },
+      {
+        "executionId": "c708fea9-96e5-47f4-ad59-bfe7dfa2c1e7",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795982009396
+      }
+    ],
+    "8.3 Run `npm test`, `npm run build` and `npm run lint`; all three must pass before moving on": [
+      {
+        "executionId": "c708fea9-96e5-47f4-ad59-bfe7dfa2c1e7",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795981848570
+      },
+      {
+        "executionId": "c708fea9-96e5-47f4-ad59-bfe7dfa2c1e7",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795981971801
+      }
+    ],
+    "9.1 Create `src/synth/report.ts` with `report` and `formatReport`": [
+      {
+        "executionId": "a2df2e24-b181-4e54-b0aa-1525fe44a8ef",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795982123809
+      },
+      {
+        "executionId": "a2df2e24-b181-4e54-b0aa-1525fe44a8ef",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795982155497
+      }
+    ],
+    "10.1 Create `scripts/evaluate.script.ts`": [
+      {
+        "executionId": "a2df2e24-b181-4e54-b0aa-1525fe44a8ef",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795982154170
+      },
+      {
+        "executionId": "a2df2e24-b181-4e54-b0aa-1525fe44a8ef",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795982260738
+      }
+    ],
+    "10.2 Create `vitest.scripts.config.ts` and add the `evaluate` script to `package.json`": [
+      {
+        "executionId": "a2df2e24-b181-4e54-b0aa-1525fe44a8ef",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795982257974
+      },
+      {
+        "executionId": "a2df2e24-b181-4e54-b0aa-1525fe44a8ef",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795982334679
+      }
+    ],
+    "11.1 Run `npm run evaluate` once and read `docs/evaluation-results.md`": [
+      {
+        "executionId": "a2df2e24-b181-4e54-b0aa-1525fe44a8ef",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795982335635
+      }
+    ]
+  }
+}

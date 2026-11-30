@@ -1,120 +1,125 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { useCallback, useMemo } from 'react'
 import './App.css'
+import { Announcer } from './opsroom/Announcer'
+import { DetailPanel } from './opsroom/DetailPanel'
+import { EvaluationPanel } from './opsroom/EvaluationPanel'
+import { FacilityGrid } from './opsroom/FacilityGrid'
+import { Header } from './opsroom/Header'
+import { QuietSummary } from './opsroom/QuietSummary'
+import { SignalQueue } from './opsroom/SignalQueue'
+import {
+  DETAIL_EMPTY_TEXT,
+  detailContent,
+  facilitySelectedFlags,
+  resolveSelection,
+  selectionForCard,
+  selectionForFacility,
+  signalSelectedFlags,
+  summaryCounts,
+  summaryText,
+} from './opsroom/detail'
+import { evaluationPanelProps, parseEvaluation } from './opsroom/evaluation'
+import { loadEvaluationRaw } from './opsroom/evaluationSource'
+import {
+  announcement,
+  emptyMessage,
+  facilityCells,
+  newSignalCount,
+  queueCards,
+} from './opsroom/selectors'
+import { useSimulation } from './opsroom/useSimulation'
+
+const evaluationProps = evaluationPanelProps(parseEvaluation(loadEvaluationRaw()))
 
 function App() {
-  const [count, setCount] = useState(0)
+  const sim = useSimulation()
+
+  const cells = useMemo(
+    () => facilityCells(sim.dataset, sim.signals),
+    [sim.dataset, sim.signals],
+  )
+  const cards = useMemo(() => queueCards(sim.signals), [sim.signals])
+  const message = useMemo(
+    () =>
+      announcement(newSignalCount(sim.signals, sim.previousSignals), sim.period),
+    [sim.signals, sim.previousSignals, sim.period],
+  )
+  const emptyText = emptyMessage(sim.period)
+  const { dataset, signals, selection, state, period, select } = sim
+  const resolved = useMemo(
+    () => resolveSelection(selection, dataset, signals),
+    [selection, dataset, signals],
+  )
+  const content = useMemo(
+    () => detailContent(resolved, state, signals, period),
+    [resolved, state, signals, period],
+  )
+  const cardFlags = useMemo(
+    () => signalSelectedFlags(selection, signals),
+    [selection, signals],
+  )
+  const hexFlags = useMemo(
+    () => facilitySelectedFlags(selection, dataset),
+    [selection, dataset],
+  )
+  const summary = useMemo(
+    () => summaryText(summaryCounts(state, signals, period)),
+    [state, signals, period],
+  )
+  const onSelectCard = useCallback(
+    (index: number) => {
+      const next = selectionForCard(signals, index)
+      if (next !== null) select(next)
+    },
+    [signals, select],
+  )
+  const onSelectHex = useCallback(
+    (index: number) => {
+      const next = selectionForFacility(dataset, index)
+      if (next !== null) select(next)
+    },
+    [dataset, select],
+  )
 
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+      <Header
+        scenario={sim.scenario}
+        seed={sim.seed}
+        playing={sim.playing}
+        speed={sim.speed}
+        period={sim.period}
+        periodCount={sim.periodCount}
+        onScenario={sim.setScenario}
+        onSeed={sim.setSeed}
+        onPlay={sim.play}
+        onPause={sim.pause}
+        onStep={sim.step}
+        onSpeed={sim.setSpeed}
+        onScrub={sim.scrubTo}
+      />
+      <Announcer message={message} />
+      <main className="panels">
+        <section className="panel-signals" aria-labelledby="signals-heading">
+          <h2 id="signals-heading">Signals</h2>
+          <SignalQueue
+            cards={cards}
+            emptyText={emptyText}
+            selected={cardFlags}
+            onSelect={onSelectCard}
+          />
+        </section>
+        <section className="panel-facilities" aria-labelledby="facilities-heading">
+          <h2 id="facilities-heading">Facilities</h2>
+          <FacilityGrid cells={cells} selected={hexFlags} onSelect={onSelectHex} />
+        </section>
+        <section className="panel-detail" aria-labelledby="detail-heading">
+          <h2 id="detail-heading">Detail</h2>
+          <DetailPanel content={content} emptyText={DETAIL_EMPTY_TEXT} />
+        </section>
+      </main>
+      <QuietSummary text={summary} />
+      <EvaluationPanel {...evaluationProps} />
     </>
   )
 }

@@ -32,6 +32,21 @@ const ewma = (baseline: Baseline | null, consumed: number, alpha: number): Basel
 }
 
 /**
+ * Control band around a baseline. `upper` is the breach threshold used by the filter.
+ * `lower` is display only and is clamped at 0 because consumption cannot be negative.
+ */
+export const controlBand = (
+  baseline: Baseline,
+  config: Config,
+): { readonly lower: number; readonly upper: number } => {
+  const effectiveSd = Math.max(Math.sqrt(baseline.variance), config.minSd)
+  return {
+    lower: Math.max(0, baseline.mean - config.kSigma * effectiveSd),
+    upper: baseline.mean + config.kSigma * effectiveSd,
+  }
+}
+
+/**
  * Folds one already-validated, in-order report into a Series.
  * Pure: never mutates its inputs.
  */
@@ -69,8 +84,7 @@ export const stepSeries = (series: Series, report: ReportEvent, config: Config):
     }
   }
 
-  const effectiveSd = Math.max(Math.sqrt(baseline.variance), config.minSd)
-  const isBreach = report.consumed > baseline.mean + config.kSigma * effectiveSd
+  const isBreach = report.consumed > controlBand(baseline, config).upper
 
   if (!isBreach) {
     return {

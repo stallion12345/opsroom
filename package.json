@@ -8,7 +8,9 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "evaluate": "vitest run --config vitest.scripts.config.ts",
+    "check": "npm test && npm run build && npm run lint"
   },
   "dependencies": {
     "react": "^19.3.1",

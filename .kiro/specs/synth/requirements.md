@@ -10,7 +10,7 @@ Requirement N is referred to as RN in this document, in the tasks, and in the te
 
 Out of scope: escalation, the interface, the what-if projection, real or third-party data, and changes to `src/core`.
 
-The Decisions section lists the choices made where the sources were ambiguous. The user accepted every recommended answer, with the resolutions recorded in that section. A reference such as (Q3) in a requirement points to decision 3 in the Decisions section.
+The Decisions section lists the choices made where the sources were ambiguous. The user accepted every recommended answer, including the design-review resolutions (tuning grid size, fault timing from `defaultConfig`, the `safetyPeriods` bound, explicit Seed lists, validator scope and the evaluation results document), recorded in decisions 13 and 19 to 23. A reference such as (Q3) in a requirement points to decision 3 in the Decisions section.
 
 ## Glossary
 
@@ -35,7 +35,7 @@ The Decisions section lists the choices made where the sources were ambiguous. T
 - **Action_Signal**: A Cyberstride Signal whose Tier is `action`.
 - **Tuning_Seeds**: The Seeds 1 to 20 inclusive.
 - **Held_Out_Seeds**: The Seeds 101 to 120 inclusive.
-- **Synth_Config**: The tunable values in `src/synth/config.ts`, including `facilityCount`, `commodityCount`, `periodCount`, the fault counts `surgeCount`, `delayCount`, `silentCount` and `spikeCount`, `resupplyIntervalPeriods`, `safetyPeriods`, `surgeFactor`, `spikeFactor`, `naiveStockLevel`, `naiveConsumptionLimit`, `maxFalseActionRate` and the opening stock of each Series.
+- **Synth_Config**: The tunable values in `src/synth/config.ts`, including `facilityCount`, `commodityCount`, `periodCount`, the fault counts `surgeCount`, `delayCount`, `silentCount` and `spikeCount`, `resupplyIntervalPeriods`, `safetyPeriods`, `surgeFactor`, `spikeFactor`, `naiveStockLevel`, `naiveConsumptionLimit`, `maxFalseActionRate`, `tuningCandidateCount` and the opening stock of each Series.
 - **Config_Validator**: The single function in Synth that validates a Synth_Config (R2.7).
 
 ## Requirements
@@ -52,6 +52,7 @@ The Decisions section lists the choices made where the sources were ambiguous. T
 4. IF the Seed is not an integer from 0 to 4,294,967,295 inclusive (including NaN, Infinity, negative values, non-integer numbers, and non-number types), THEN THE Generator SHALL reject the call with an error whose message contains the invalid Seed value, and THE Generator SHALL return no Dataset.
 5. WHEN the Generator completes a call, whether it succeeds or rejects, THE Generator SHALL leave the Synth_Config and every input object deeply equal to a snapshot taken before the call.
 6. WHEN the Generator is called with the Seed 0 or the Seed 4,294,967,295 and a valid Synth_Config, THE Generator SHALL return a Dataset without error.
+7. THE Generator SHALL take `warmupReports`, `persistK` and `leadTimePeriods` from Cyberstride's `defaultConfig` and SHALL NOT take them from any tuning candidate, so that a Seed and a Synth_Config always give the same Dataset (R1.1) (Q19).
 
 ### Requirement 2: Generate the facility, commodity and period grid
 
@@ -69,11 +70,14 @@ The Decisions section lists the choices made where the sources were ambiguous. T
    - `facilityCount` an integer from 1 to 500, `commodityCount` an integer from 1 to 50, and `periodCount` an integer from 1 to 1,000
    - `surgeCount`, `delayCount`, `silentCount` and `spikeCount` each a non-negative integer
    - `resupplyIntervalPeriods` a positive integer
-   - `safetyPeriods` a finite number greater than or equal to 0
+   - `safetyPeriods` a finite number greater than or equal to 0 and greater than or equal to `defaultConfig.leadTimePeriods`, and IF `safetyPeriods` is less than `defaultConfig.leadTimePeriods`, THEN THE Config_Validator SHALL reject the Synth_Config with an error that names `safetyPeriods` (Q20)
    - `surgeFactor` and `spikeFactor` each a finite number greater than 1
    - `naiveStockLevel` and `naiveConsumptionLimit` each a finite number
    - `maxFalseActionRate` a number from 0 to 1 inclusive
+   - `tuningCandidateCount` a positive integer, with the default 12 (R14.8)
    - the opening stock of each Series an integer from 0 to 999,999,999 inclusive
+
+   The Config_Validator SHALL validate Synth_Config fields only. Cyberstride Config overrides built from tuning candidates SHALL be validated only by `buildConfig` (Q22).
 
 ### Requirement 3: Generate valid, balanced reports
 
@@ -112,7 +116,7 @@ The Decisions section lists the choices made where the sources were ambiguous. T
 1. WHEN a Dataset is generated, THE Generator SHALL inject exactly `surgeCount` `demandSurge` Faults, each on a distinct Series that carries no other Fault (Q6).
 2. THE Generator SHALL multiply the base rate of a `demandSurge` Series by `surgeFactor` in every period from the first affected period through Last_Period, and SHALL leave the base rate unchanged in every period before the first affected period.
 3. WHEN a `demandSurge` is injected, THE Generator SHALL record one Fault_Label for that Series with the first affected period and the last affected period equal to Last_Period.
-4. THE Generator SHALL choose the first affected period `p` of a `demandSurge` so that `warmupReports` <= `p` <= Last_Period - `persistK` + 1, using the Cyberstride Config values. This guarantees at least `warmupReports` unaffected-or-warm-up periods before the surge and at least `persistK` affected periods (Q7).
+4. THE Generator SHALL choose the first affected period `p` of a `demandSurge` so that `warmupReports` <= `p` <= Last_Period - `persistK` + 1, using the `warmupReports` and `persistK` values of Cyberstride's `defaultConfig` (R1.7). This guarantees at least `warmupReports` unaffected-or-warm-up periods before the surge and at least `persistK` affected periods (Q7).
 5. WHILE a `demandSurge` is in effect, THE Generator SHALL keep `stockOnHand` greater than 0 in every period 0 to Last_Period of that Series, sizing stock for the surged demand, so that the Fault does not also create a Stockout_Label (Q5).
 6. WHEN a `demandSurge` is injected, THE Generator SHALL keep the delivery periods of that Series equal to the periodic schedule of R4.2.
 
@@ -125,7 +129,7 @@ The Decisions section lists the choices made where the sources were ambiguous. T
 1. WHEN a Dataset is generated, THE Generator SHALL inject exactly `delayCount` `delayedResupply` Faults, each on a distinct Series (Q6).
 2. WHEN a `delayedResupply` Fault is injected, THE Generator SHALL set `received` to 0 for the Series of that Fault in every period from the first affected period through the `stockoutPeriod` inclusive, overriding the periodic schedule of R4.2 in those periods.
 3. WHEN a `delayedResupply` Fault is injected, THE Generator SHALL deliver the postponed resupply (`received` greater than 0) in the period `stockoutPeriod` + 1, and that period SHALL be the last affected period. After that period, THE Generator SHALL resume the periodic schedule of R4.2 at the next positive multiple of `resupplyIntervalPeriods` greater than `stockoutPeriod` + 1, and SHALL leave deliveries before the first affected period on the periodic schedule.
-4. WHEN a `delayedResupply` Fault is injected, THE Generator SHALL choose the first affected period so that the Series first reaches `stockOnHand` equal to 0 at a `stockoutPeriod` that is greater than or equal to `leadTimePeriods` + `warmupReports` periods after period 0 and less than or equal to Last_Period - 1, so that the postponed delivery falls in a period no later than Last_Period (Q7).
+4. WHEN a `delayedResupply` Fault is injected, THE Generator SHALL choose the first affected period so that the Series first reaches `stockOnHand` equal to 0 at a `stockoutPeriod` that is greater than or equal to `leadTimePeriods` + `warmupReports` periods after period 0, using the values of Cyberstride's `defaultConfig` (R1.7), and less than or equal to Last_Period - 1, so that the postponed delivery falls in a period no later than Last_Period (Q7).
 5. WHEN a `delayedResupply` Fault is injected, THE Generator SHALL record in the Fault_Label the first affected period, the last affected period and the `stockoutPeriod`, where `stockoutPeriod` is the lowest-numbered period of that Series with `stockOnHand` equal to 0.
 6. WHEN a `delayedResupply` Fault is injected, THE Generator SHALL produce, for the Series, a Report with `stockOnHand` greater than 0 in each of the `warmupReports` periods immediately before `stockoutPeriod`, with at least one such Report in the period `stockoutPeriod` - 1.
 7. IF `delayCount` Series cannot each be given a first affected period satisfying criterion 4, THEN THE Generator SHALL reject the configuration with an error indicating that the `delayedResupply` constraints are infeasible, and SHALL NOT produce a Dataset.
@@ -138,7 +142,7 @@ The Decisions section lists the choices made where the sources were ambiguous. T
 
 1. WHEN a Dataset is generated, THE Generator SHALL inject exactly `silentCount` `silentFacility` Faults, each on a distinct facility, covering all `commodityCount` Series of that facility (Q6).
 2. WHEN a `silentFacility` Fault is injected, THE Generator SHALL omit every Report of each Series of the silent facility for every period from the first affected period through Last_Period inclusive, and SHALL leave every Report of that facility before the first affected period unchanged. This omission overrides the periodic schedule of R4.2 from the first affected period.
-3. WHEN a `silentFacility` Fault is injected, THE Generator SHALL choose a first affected period between `warmupReports` and Last_Period inclusive, so that at least `warmupReports` Reports of each affected Series precede it.
+3. WHEN a `silentFacility` Fault is injected, THE Generator SHALL choose a first affected period between `warmupReports` (from Cyberstride's `defaultConfig`, R1.7) and Last_Period inclusive, so that at least `warmupReports` Reports of each affected Series precede it.
 4. WHEN a `silentFacility` Fault is injected, THE Generator SHALL record exactly one Fault_Label per affected Series, each with the fault type `silentFacility`, the facility and Series identifiers, the first affected period, and the last affected period Last_Period.
 5. IF `silentCount` exceeds `facilityCount`, THEN THE Generator SHALL reject the generation request with an error indicating that too many silent facilities were requested, and SHALL NOT produce a partial Dataset.
 6. IF the facility chosen for a `silentFacility` Fault already has a Fault from another fault type on any of its Series, THEN THE Generator SHALL choose a different facility, so that no Series carries more than one Fault_Label.
@@ -152,7 +156,7 @@ The Decisions section lists the choices made where the sources were ambiguous. T
 1. WHEN a Dataset is generated, THE Generator SHALL inject exactly `spikeCount` `oneOffSpike` Faults, each on a distinct Series (Q6), where `spikeCount` is an integer from 0 to Series_Count.
 2. WHEN a `oneOffSpike` Fault is injected, THE Generator SHALL multiply `consumed` of the Spike_Series by `spikeFactor` in exactly one period, and SHALL leave `consumed` in every other period of that Series unchanged from its pre-injection value.
 3. WHEN a `oneOffSpike` Fault is injected, THE Generator SHALL record a Fault_Label whose first affected period and last affected period are the same period, and that period SHALL be the spike period.
-4. WHEN the Generator chooses the spike period, THE Generator SHALL choose a period with an index from `warmupReports` to Last_Period inclusive, so that at least `warmupReports` Reports of that Series precede it.
+4. WHEN the Generator chooses the spike period, THE Generator SHALL choose a period with an index from `warmupReports` (from Cyberstride's `defaultConfig`, R1.7) to Last_Period inclusive, so that at least `warmupReports` Reports of that Series precede it.
 5. THE Generator SHALL keep `stockOnHand` greater than 0 in every period of a Spike_Series, and SHALL keep `stockOnHand` in the spike period greater than or equal to the spiked `consumed` value, so that the stock covers the spike (Q5).
 6. IF `periodCount` is less than `warmupReports` + 1, THEN THE Generator SHALL NOT select any Series as a Spike_Series.
 7. IF `spikeCount` exceeds the number of Series eligible under criterion 6, THEN THE Generator SHALL reject the configuration with an error indicating that `spikeCount` is too large, and SHALL NOT produce a Dataset.
@@ -241,6 +245,9 @@ The Decisions section lists the choices made where the sources were ambiguous. T
 5. WHEN the tuning function is called twice with the same candidate set and the same Tuning_Seeds, THE Harness SHALL return deeply equal results.
 6. WHEN the Harness tunes thresholds for the Naive_Dashboard and for Cyberstride, THE Harness SHALL apply the same tuning procedure, the same Tuning_Seeds 1 to 20, and the same number of candidates to both (Q8).
 7. THE Harness SHALL leave the contents of `src/core/config.ts` byte-for-byte unchanged, SHALL write tuned values only to the Synth_Config or to a result object, and SHALL leave adoption of tuned values in `src/core/config.ts` to the user (Q14).
+8. THE Harness SHALL search a candidate grid whose size is the Synth_Config value `tuningCandidateCount` (default 12), and SHALL apply the same `tuningCandidateCount` to Cyberstride and to the Naive_Dashboard (R14.6) (Q13).
+9. THE tuning search and the held-out report SHALL run from a standalone evaluation script outside `src/synth`, and THE Synth test suite SHALL NOT run the tuning search or the held-out report (Q13, Q23).
+10. THE tuning function SHALL take an explicit list of Seeds and SHALL validate each Seed in the list against the Tuning_Seeds 1 to 20 (R14.2) (Q21).
 
 ### Requirement 15: Report on held-out seeds only
 
@@ -254,6 +261,7 @@ The Decisions section lists the choices made where the sources were ambiguous. T
 4. WHEN the Harness produces a report, THE Harness SHALL report every number as computed, including results that favour the Naive_Dashboard, without omitting or adjusting any value, and SHALL attach a statement that all data is synthetic and that real reporting is usually slower than one report per period (Q16).
 5. WHEN the report function is called twice with the same tuned values and the same Seeds, THE Harness SHALL return results that are deeply equal, including every reported number and the attached statement.
 6. IF the tuned values are missing or have not been fixed before the evaluation, THEN THE Harness SHALL reject the call with an error indicating that tuned values are required and SHALL produce no report.
+7. THE report function SHALL take an explicit list of Seeds and SHALL validate each Seed in the list against the Held_Out_Seeds 101 to 120 (R15.2) (Q21).
 
 ### Requirement 16: Use Cyberstride without changing it
 
@@ -261,7 +269,7 @@ The Decisions section lists the choices made where the sources were ambiguous. T
 
 #### Acceptance Criteria
 
-1. THE Synth SHALL obtain State and Signals only through `ingest`, `signalsAt`, `buildConfig` and the Config type and defaults exported from `src/core`, and SHALL contain no import from `src/core` of any other module or symbol (Q13).
+1. THE Synth SHALL obtain State and Signals only through `emptyState`, `ingest`, `signalsAt`, `buildConfig`, `validateConfig`, the `Config`, `ReportEvent` and `Signal` types, and `defaultConfig`, all exported from `src/core`, and SHALL contain no import from `src/core` of any other module or symbol (Q13).
 2. THE Synth SHALL leave every file under `src/core` unmodified, such that a file-by-file comparison of `src/core` before and after Synth is added shows 0 added, changed or deleted files.
 3. WHEN the Harness ingests Reports, THE Harness SHALL pass each Report to `ingest` exactly once, in the order produced by the Generator, and SHALL treat every Generator Report as accepted.
 4. IF Cyberstride rejects or ignores a Generator Report, THEN THE Harness SHALL stop ingesting further Reports, SHALL raise an error that identifies the Report and indicates the Generator produced an invalid Report, and SHALL retain the State as it was before that Report.
@@ -292,15 +300,28 @@ The Decisions section lists the choices made where the sources were ambiguous. T
 6. WHEN a developer runs the Vitest suite in single-run mode, THE Synth test suite SHALL complete all property tests in no more than 60 seconds.
 7. IF any property test fails when the developer runs the Vitest suite in single-run mode, THEN THE Synth test suite SHALL exit with a non-zero status and SHALL print the failing property's name, the shrunk counterexample and the seed.
 
+### Requirement 18: Write the evaluation results document
+
+**User Story:** As an analyst, I want the held-out results written to a document, so that the comparison can be reviewed and cited.
+
+#### Acceptance Criteria
+
+1. WHEN the standalone evaluation script runs, THE evaluation script SHALL write `docs/evaluation-results.md` containing the Seeds used (the Held_Out_Seeds 101 to 120 and the Tuning_Seeds used for tuning), the chosen Cyberstride Config overrides, and the chosen naive thresholds (Q23).
+2. THE evaluation script SHALL include in `docs/evaluation-results.md`, for the Naive_Dashboard and for Cyberstride on the Seeds 101 to 120, the signals per period, the recall, the mean lead time, the false action rate, a summary of the per-period false action means (R13.4) and the number of spike false alerts (R13.6) (R15.3).
+3. THE evaluation script SHALL report every number in `docs/evaluation-results.md` as computed, including results that favour the Naive_Dashboard (R15.4).
+4. THE evaluation script SHALL include in `docs/evaluation-results.md` the statement that all data is synthetic and that real reporting is usually slower than one report per period (R15.4).
+5. THE evaluation script SHALL perform all file writing, and THE Synth SHALL perform no file I/O and SHALL reference no Node API in `src/synth` (Q23).
+6. WHEN the evaluation script is run twice with the same inputs, THE evaluation script SHALL produce byte-identical `docs/evaluation-results.md` content, with no timestamp or other value that varies between runs.
+
 ## Decisions
 
 The user accepted every recommended answer, with the resolutions stated below. Decision n is referenced as (Qn) in the requirements.
 
 1. **PRNG.** mulberry32 over a 32-bit unsigned Seed, with a separate derived stream per concern (grid, noise, faults) so a change in one does not shift the others (R1).
 2. **Quantity type and noise distribution.** Integer quantities, with `consumed` drawn as a rounded, clamped-at-0 normal value around the base rate with a standard deviation of about 20 percent of the base rate. The exact distribution is a design decision (R3, R4).
-3. **Balanced reports.** All generated reports are exactly balanced. No data-quality fault is injected and `dataQuality` is not measured, even though `docs/opsroom-spec.md` section 9 allows one, because the requested fault list has four kinds (R3).
+3. **Balanced reports.** All generated reports are exactly balanced. No data-quality fault is injected and `dataQuality` is not measured, even though `docs/opsroom-spec.md` section 9 allows one, because the requested fault list has four kinds. Confirmed in the design review (R3).
 4. **Resupply rule.** A fixed interval (default 7 periods) applied to every Series as the baseline, with a delivery that tops up to base-rate demand for the interval plus a safety margin, and a small seeded jitter on quantity only, not on timing. Only `delayedResupply` and `silentFacility` override the schedule (R4 to R8).
-5. **Unlabelled stockouts.** Clean_Series, Spike_Series and surge Series are generated with enough stock never to reach 0, so every stockout in the data is an injected `delayedResupply` (R4, R5, R8, R9).
+5. **Unlabelled stockouts.** Clean_Series, Spike_Series and surge Series are generated with enough stock never to reach 0, so every stockout in the data is an injected `delayedResupply`. Confirmed in the design review (R4, R5, R8, R9).
 6. **Fault counts and placement.** Defaults per Seed: `surgeCount` 2, `delayCount` 3, `silentCount` 1 facility (one Series per commodity, so 4 Series under the default grid), `spikeCount` 2, all on distinct Series. Faulted Series = 2 + 3 + 4 + 2 = 11, so the default Dataset has 48 - 11 = 37 Clean_Series. In general, Clean_Series = `facilityCount` × `commodityCount` - (`surgeCount` + `delayCount` + `spikeCount` + `commodityCount` × `silentCount`). A silent facility carries no other Fault. The counts are Synth_Config values (R5 to R9).
 7. **Fault timing.** Faults start late enough that warm-up has finished and the filter has data. `surgeFactor` is 2.5 and `spikeFactor` is 4. The numbers are starting guesses in the Synth_Config (R5 to R8).
 8. **Naive baseline thresholds.** `naiveStockLevel` and `naiveConsumptionLimit` are Synth_Config values, tuned on the Tuning_Seeds 1 to 20 with the same budget as Cyberstride (same procedure, same candidate count), so the comparison is fair (R10, R14).
@@ -308,9 +329,14 @@ The user accepted every recommended answer, with the resolutions stated below. D
 10. **What counts as signalled before the stockout.** A `stockoutRisk` Signal read at a period strictly before `stockoutPeriod` counts. A `stockout` Signal at the stockout period does not count. For the naive tool, a low-stock flag counts. A `silent` Signal on a stockout Series does not count (R12).
 11. **Lead time metric.** Keep the mean lead time as a small extra number, since recall alone does not show whether the warning was useful (R12).
 12. **Which series count for false action signals.** Clean_Series and Spike_Series, because a one-off spike must not alert. Series with a real Fault are excluded, since an action signal on a silent facility or a delayed resupply is correct. A `consumptionShift` on a surge Series is correct. A `consumptionShift` on a Spike_Series is reported as a separate false alert (R13).
-13. **Tuning method and objective.** Resolved. A small fixed grid search over `alpha`, `kSigma`, `persistK`, `minSd` and `leadTimePeriods` (Cyberstride Config values) and the two naive thresholds, with the objective in R14 criterion 3 and `maxFalseActionRate` as a Synth_Config value. `ingest` and `signalsAt` take an optional Config argument (Cyberstride spec R24), and Synth builds the override Configs with Cyberstride's `buildConfig` (R14, R16).
+13. **Tuning method and objective.** Resolved. A small fixed grid search over `alpha`, `kSigma`, `persistK`, `minSd` and `leadTimePeriods` (Cyberstride Config values) and the two naive thresholds, with the objective in R14 criterion 3 and `maxFalseActionRate` as a Synth_Config value. `ingest` and `signalsAt` take an optional Config argument (Cyberstride spec R24), and Synth builds the override Configs with Cyberstride's `buildConfig` The candidate grid size is the Synth_Config value `tuningCandidateCount` (default 12), the same for Cyberstride and the Naive_Dashboard, and tuning and the held-out report run from a standalone evaluation script, not from the Vitest suite (R14, R16).
 14. **Adopting tuned values.** Synth never edits `src/core/config.ts`. It returns tuned values, and the user decides whether to copy them. The steering file requires approval for such changes (R14).
-15. **Report format.** The harness returns a plain result object and a small function formats it as Markdown text. Writing the file to `docs` or printing it from a script is a task decision (R15).
+15. **Report format.** The harness returns a plain result object and a small function formats it as Markdown text. Writing the file to `docs` is done by the standalone evaluation script (R18, decision 23) (R15).
 16. **Honesty statement.** Every report carries the text "Synthetic data. Not clinical advice. Real reporting is usually slower than one report per period." and results are reported as computed even if the Naive_Dashboard wins on some metric (R15).
 17. **Test cost.** Full-dataset properties run the filter over Series_Count series by `periodCount` periods, so 100 cases may be too slow. Use 20 cases for those properties and 100 cases for pure-function properties, within the 60 second limit (R17).
 18. **Generator output shape and API names.** The design decides the names. Requirements fix only the behaviour: `generate(seed)` returns a Dataset, plus functions to read the Naive_Dashboard, evaluate a Seed set, tune, and report (R1, R10 to R15).
+19. **Fault timing source.** The Generator takes `warmupReports`, `persistK` and `leadTimePeriods` from Cyberstride's `defaultConfig`, never from a tuning candidate, so a Seed and a Synth_Config always give the same Dataset while tuning varies only the filter (R1.7, R5.4, R6.4, R7.3, R8.4).
+20. **`safetyPeriods` lower bound.** `safetyPeriods` must be at least `defaultConfig.leadTimePeriods`. Otherwise a clean series could drop below `leadTimePeriods` of stock just before a scheduled delivery, which would create a false `stockoutRisk` by construction (R2.7).
+21. **Explicit Seed lists.** The tuning and report functions take an explicit list of Seeds and validate each against 1..20 and 101..120 respectively (R14.10, R15.7).
+22. **Validator scope.** Synth's Config_Validator validates Synth_Config fields only. Cyberstride Config overrides from tuning candidates are validated only by `buildConfig` (R2.7).
+23. **Evaluation results document.** A standalone script outside `src/synth` runs tuning and the held-out report and writes `docs/evaluation-results.md` with no timestamp, so `src/synth` does no file I/O, uses no Node API, and reruns give byte-identical content (R14.9, R18).

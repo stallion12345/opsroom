@@ -1,0 +1,254 @@
+{
+  "pbtResults": {
+    "2.4 Write property test for reset on seed or scenario change": {
+      "status": "passed",
+      "lastRunTimestamp": 1795984444731
+    }
+  },
+  "executionHistory": {
+    "1.1 Replace the Vite starter styles and content": [
+      {
+        "executionId": "883a7809-6c91-4e15-8826-e54cbe4e1559",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795983058360
+      },
+      {
+        "executionId": "883a7809-6c91-4e15-8826-e54cbe4e1559",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795983086590
+      },
+      {
+        "executionId": "883a7809-6c91-4e15-8826-e54cbe4e1559",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795983123852
+      }
+    ],
+    "1.2 Verify the task": [
+      {
+        "executionId": "883a7809-6c91-4e15-8826-e54cbe4e1559",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795983058851
+      },
+      {
+        "executionId": "883a7809-6c91-4e15-8826-e54cbe4e1559",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795983221322
+      },
+      {
+        "executionId": "883a7809-6c91-4e15-8826-e54cbe4e1559",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795983361820
+      }
+    ],
+    "2.1 Implement `src/opsroom/scenarios.ts`": [
+      {
+        "executionId": "883a7809-6c91-4e15-8826-e54cbe4e1559",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795983059132
+      },
+      {
+        "executionId": "883a7809-6c91-4e15-8826-e54cbe4e1559",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795983087018
+      },
+      {
+        "executionId": "883a7809-6c91-4e15-8826-e54cbe4e1559",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795983123426
+      }
+    ],
+    "2.2 Implement `src/opsroom/simulation.ts`": [
+      {
+        "executionId": "883a7809-6c91-4e15-8826-e54cbe4e1559",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795983059357
+      },
+      {
+        "executionId": "883a7809-6c91-4e15-8826-e54cbe4e1559",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795983362484
+      },
+      {
+        "executionId": "883a7809-6c91-4e15-8826-e54cbe4e1559",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795984249366
+      }
+    ],
+    "2.3 Write property test for simulation invariants": [
+      {
+        "executionId": "883a7809-6c91-4e15-8826-e54cbe4e1559",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795983059582
+      },
+      {
+        "executionId": "883a7809-6c91-4e15-8826-e54cbe4e1559",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795984280267
+      },
+      {
+        "executionId": "883a7809-6c91-4e15-8826-e54cbe4e1559",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795984355699
+      }
+    ],
+    "2.4 Write property test for reset on seed or scenario change": [
+      {
+        "executionId": "883a7809-6c91-4e15-8826-e54cbe4e1559",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795983059798
+      },
+      {
+        "executionId": "883a7809-6c91-4e15-8826-e54cbe4e1559",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795984409001
+      },
+      {
+        "executionId": "883a7809-6c91-4e15-8826-e54cbe4e1559",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795984459001
+      }
+    ],
+    "2.6 Verify the task": [
+      {
+        "executionId": "883a7809-6c91-4e15-8826-e54cbe4e1559",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795983060001
+      },
+      {
+        "executionId": "883a7809-6c91-4e15-8826-e54cbe4e1559",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795984599122
+      },
+      {
+        "executionId": "883a7809-6c91-4e15-8826-e54cbe4e1559",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795984743207
+      }
+    ],
+    "3.1 Implement `src/opsroom/useSimulation.ts`": [
+      {
+        "executionId": "883a7809-6c91-4e15-8826-e54cbe4e1559",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795983060258
+      },
+      {
+        "executionId": "883a7809-6c91-4e15-8826-e54cbe4e1559",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795984280866
+      },
+      {
+        "executionId": "883a7809-6c91-4e15-8826-e54cbe4e1559",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795984356510
+      }
+    ],
+    "3.2 Verify the task": [
+      {
+        "executionId": "883a7809-6c91-4e15-8826-e54cbe4e1559",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795983060519
+      },
+      {
+        "executionId": "883a7809-6c91-4e15-8826-e54cbe4e1559",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795984743525
+      },
+      {
+        "executionId": "883a7809-6c91-4e15-8826-e54cbe4e1559",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795984859220
+      }
+    ],
+    "4.1 Implement `src/opsroom/Header.tsx`": [
+      {
+        "executionId": "883a7809-6c91-4e15-8826-e54cbe4e1559",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795983060817
+      },
+      {
+        "executionId": "883a7809-6c91-4e15-8826-e54cbe4e1559",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795984860004
+      },
+      {
+        "executionId": "883a7809-6c91-4e15-8826-e54cbe4e1559",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795984969269
+      }
+    ],
+    "4.2 Wire `src/App.tsx`": [
+      {
+        "executionId": "883a7809-6c91-4e15-8826-e54cbe4e1559",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795983061014
+      },
+      {
+        "executionId": "883a7809-6c91-4e15-8826-e54cbe4e1559",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795984999703
+      },
+      {
+        "executionId": "883a7809-6c91-4e15-8826-e54cbe4e1559",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795985082184
+      }
+    ],
+    "4.3 Final verification": [
+      {
+        "executionId": "883a7809-6c91-4e15-8826-e54cbe4e1559",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795983061206
+      },
+      {
+        "executionId": "883a7809-6c91-4e15-8826-e54cbe4e1559",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795985111978
+      },
+      {
+        "executionId": "883a7809-6c91-4e15-8826-e54cbe4e1559",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795985234632
+      }
+    ],
+    "1. Theme tokens and starter removal": [
+      {
+        "executionId": "883a7809-6c91-4e15-8826-e54cbe4e1559",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795983362155
+      }
+    ],
+    "2.5 Write unit tests for scenarios and helpers": [
+      {
+        "executionId": "883a7809-6c91-4e15-8826-e54cbe4e1559",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795984502304
+      },
+      {
+        "executionId": "883a7809-6c91-4e15-8826-e54cbe4e1559",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795984564404
+      }
+    ],
+    "2. Scenarios and pure simulation functions": [
+      {
+        "executionId": "883a7809-6c91-4e15-8826-e54cbe4e1559",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795984743789
+      }
+    ],
+    "3. Implement the `useSimulation` hook": [
+      {
+        "executionId": "883a7809-6c91-4e15-8826-e54cbe4e1559",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795984859694
+      }
+    ],
+    "4. Header and app shell wiring": [
+      {
+        "executionId": "883a7809-6c91-4e15-8826-e54cbe4e1559",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1795985235041
+      }
+    ]
+  }
+}
