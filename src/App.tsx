@@ -1,12 +1,21 @@
 import { useCallback, useMemo } from 'react'
 import './App.css'
 import { Announcer } from './opsroom/Announcer'
+import { ComparisonStrip } from './opsroom/ComparisonStrip'
 import { DetailPanel } from './opsroom/DetailPanel'
 import { EvaluationPanel } from './opsroom/EvaluationPanel'
 import { FacilityGrid } from './opsroom/FacilityGrid'
 import { Header } from './opsroom/Header'
 import { QuietSummary } from './opsroom/QuietSummary'
 import { SignalQueue } from './opsroom/SignalQueue'
+import { Ticker } from './opsroom/TelexTicker'
+import {
+  comparisonView,
+  computeNaiveSweep,
+  naiveConfigFor,
+  parseNaiveThresholds,
+} from './opsroom/comparison'
+import type { NaiveSweep } from './opsroom/comparison'
 import {
   DETAIL_EMPTY_TEXT,
   detailContent,
@@ -20,16 +29,22 @@ import {
 } from './opsroom/detail'
 import { evaluationPanelProps, parseEvaluation } from './opsroom/evaluation'
 import { loadEvaluationRaw } from './opsroom/evaluationSource'
+import { scenarios } from './opsroom/scenarios'
 import {
   announcement,
   emptyMessage,
+  escalationView,
   facilityCells,
   newSignalCount,
   queueCards,
+  selectedEscalation,
 } from './opsroom/selectors'
+import { tickerLines } from './opsroom/ticker'
 import { useSimulation } from './opsroom/useSimulation'
 
-const evaluationProps = evaluationPanelProps(parseEvaluation(loadEvaluationRaw()))
+const evaluationRaw = loadEvaluationRaw()
+const evaluationProps = evaluationPanelProps(parseEvaluation(evaluationRaw))
+const naiveThresholds = parseNaiveThresholds(evaluationRaw)
 
 function App() {
   const sim = useSimulation()
@@ -46,13 +61,22 @@ function App() {
   )
   const emptyText = emptyMessage(sim.period)
   const { dataset, signals, selection, state, period, select } = sim
+  const { escalationHistory, ackList, acknowledge } = sim
   const resolved = useMemo(
     () => resolveSelection(selection, dataset, signals),
     [selection, dataset, signals],
   )
+  const escView = useMemo(
+    () => escalationView(escalationHistory, ackList, period),
+    [escalationHistory, ackList, period],
+  )
+  const escalation = useMemo(
+    () => selectedEscalation(escView, resolved),
+    [escView, resolved],
+  )
   const content = useMemo(
-    () => detailContent(resolved, state, signals, period),
-    [resolved, state, signals, period],
+    () => detailContent(resolved, state, signals, period, escalation),
+    [resolved, state, signals, period, escalation],
   )
   const cardFlags = useMemo(
     () => signalSelectedFlags(selection, signals),
@@ -65,6 +89,26 @@ function App() {
   const summary = useMemo(
     () => summaryText(summaryCounts(state, signals, period)),
     [state, signals, period],
+  )
+  const lines = useMemo(() => tickerLines(dataset, period), [dataset, period])
+  const scenarioId = sim.scenario
+  const naiveSweep = useMemo((): NaiveSweep | null => {
+    if (naiveThresholds === null) return null
+    const scenario = scenarios.find((s) => s.id === scenarioId)
+    if (scenario === undefined) return null
+    try {
+      return computeNaiveSweep(
+        dataset,
+        naiveConfigFor(scenario.overrides, naiveThresholds),
+      )
+    } catch {
+      return null
+    }
+  }, [dataset, scenarioId])
+  const comparison = useMemo(
+    () =>
+      comparisonView(dataset, escalationHistory, naiveSweep, period, naiveThresholds),
+    [dataset, escalationHistory, naiveSweep, period],
   )
   const onSelectCard = useCallback(
     (index: number) => {
@@ -98,6 +142,7 @@ function App() {
         onSpeed={sim.setSpeed}
         onScrub={sim.scrubTo}
       />
+      <ComparisonStrip view={comparison} />
       <Announcer message={message} />
       <main className="panels">
         <section className="panel-signals" aria-labelledby="signals-heading">
@@ -115,10 +160,15 @@ function App() {
         </section>
         <section className="panel-detail" aria-labelledby="detail-heading">
           <h2 id="detail-heading">Detail</h2>
-          <DetailPanel content={content} emptyText={DETAIL_EMPTY_TEXT} />
+          <DetailPanel
+            content={content}
+            emptyText={DETAIL_EMPTY_TEXT}
+            onAcknowledge={acknowledge}
+          />
         </section>
       </main>
       <QuietSummary text={summary} />
+      <Ticker period={period} lines={lines} />
       <EvaluationPanel {...evaluationProps} />
     </>
   )

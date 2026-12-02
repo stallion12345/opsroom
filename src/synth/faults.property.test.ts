@@ -1,12 +1,17 @@
 import { describe, it, expect } from 'vitest'
 import * as fc from 'fast-check'
-import { generate } from './generate'
+import { generate, MAX_SERIES_DEMAND } from './generate'
 import type { Dataset } from './generate'
 import { defaultSynthConfig, buildSynthConfig } from './config'
 import type { SynthConfig } from './config'
+import {
+  generateOrInfeasible,
+  hasStockoutLabel,
+  naturalDeclineViolations,
+} from './test-support'
 
 // Feature: synth, Property 3: Fault labels are consistent with the data
-// **Validates: Requirements R9.3, R9.4, R9.5, R9.6**
+// **Validates: Requirements R6.2, R6.3, R6.8, R6.9, R9.3, R9.4, R9.5, R9.6, R9.9**
 
 const MAX_SEED = 4294967295
 
@@ -15,8 +20,26 @@ const anySeed = fc.oneof(
   fc.constantFrom(0, MAX_SEED),
 )
 
+// Minimum share of runs that must generate a Stockout_Label and check the
+// natural-decline invariant (design Open Question 19).
+const MIN_SHARE = 0.25
+
+// openingStock is mostly the real default 'deliveryTarget', with numeric values
+// still drawn.
+const openingStockArb = fc.oneof(
+  { weight: 4, arbitrary: fc.constant('deliveryTarget' as const) },
+  { weight: 1, arbitrary: fc.integer({ min: 200, max: 2000 }) },
+)
+
+// delayCount is at least 1 in most runs; 0 stays possible.
+const delayCountArb = fc.oneof(
+  { weight: 1, arbitrary: fc.constant(0) },
+  { weight: 3, arbitrary: fc.integer({ min: 1, max: 2 }) },
+)
+
 // Random valid grids that fit the faults. Counts are clamped in order to the
-// capacity left, so no filtering is needed.
+// capacity left, so no filtering is needed. Delay is clamped first so that it
+// is not crowded out by the other faults.
 const faultConfig: fc.Arbitrary<SynthConfig> = fc
   .record({
     facilityCount: fc.integer({ min: 2, max: 8 }),
@@ -24,26 +47,28 @@ const faultConfig: fc.Arbitrary<SynthConfig> = fc
     periodCount: fc.integer({ min: 25, max: 90 }),
     resupplyIntervalPeriods: fc.integer({ min: 3, max: 10 }),
     safetyPeriods: fc.integer({ min: 7, max: 12 }),
-    openingStock: fc.integer({ min: 200, max: 2000 }),
+    openingStock: openingStockArb,
     surgeCount: fc.integer({ min: 0, max: 2 }),
-    delayCount: fc.integer({ min: 0, max: 2 }),
+    delayCount: delayCountArb,
     spikeCount: fc.integer({ min: 0, max: 2 }),
     silentCount: fc.integer({ min: 0, max: 1 }),
   })
   .map((r) => {
     const silentCount = Math.min(r.silentCount, r.facilityCount - 1)
     let room = (r.facilityCount - silentCount) * r.commodityCount
-    const surgeCount = Math.min(r.surgeCount, room)
-    room -= surgeCount
     const delayCount = Math.min(r.delayCount, room)
     room -= delayCount
+    const surgeCount = Math.min(r.surgeCount, room)
+    room -= surgeCount
     const spikeCount = Math.min(r.spikeCount, room)
     return buildSynthConfig({ ...r, silentCount, surgeCount, delayCount, spikeCount })
   })
 
 const keyOf = (f: string, c: string): string => `${f}/${c}`
 
-const checkDataset = (ds: Dataset): void => {
+// Returns the number of delayedResupply labels whose natural-decline invariant
+// was checked.
+const checkDataset = (ds: Dataset, resupplyIntervalPeriods: number): number => {
   const last = ds.periodCount - 1
   const byKey = new Map<string, Dataset['reports'][number][]>()
   for (const r of ds.reports) {
@@ -54,6 +79,7 @@ const checkDataset = (ds: Dataset): void => {
   }
 
   const stockoutKeys = new Set<string>()
+  let delayChecked = 0
 
   // Plain boolean checks; the first few violations per check are collected and
   // asserted once per check at the end.
@@ -66,6 +92,13 @@ const checkDataset = (ds: Dataset): void => {
     'R9.6 surge has reports before and during': [],
     'R9.6 surge mean consumption exceeds before': [],
     'R9.4 zero stock only in delayedResupply series': [],
+    'R6.8 first affected period is a positive multiple of the interval': [],
+    'R6.8 lastAffectedPeriod equals stockoutPeriod + 1': [],
+    'R6.2 received is 0 from first affected period through stockoutPeriod': [],
+    'R6.2 received is positive at stockoutPeriod + 1': [],
+    'R6.3 stockOnHand is non-increasing from F - 1 through stockoutPeriod': [],
+    'R6.9 consumed at stockoutPeriod equals stockOnHand before it': [],
+    'R9.9 consumed at stockoutPeriod is at most MAX_SERIES_DEMAND': [],
   }
   const flag = (name: keyof typeof violations, ok: boolean, detail: () => unknown): void => {
     const list = violations[name]
@@ -108,6 +141,54 @@ const checkDataset = (ds: Dataset): void => {
           period: r.period,
         }))
       }
+
+      // Natural-decline invariant (R6.2, R6.3, R6.8, R6.9, R9.9).
+      delayChecked++
+      const f = label.firstAffectedPeriod
+      const at = new Map<number, Dataset['reports'][number]>()
+      for (const r of reports) at.set(r.period, r)
+      flag(
+        'R6.8 first affected period is a positive multiple of the interval',
+        f > 0 && f % resupplyIntervalPeriods === 0,
+        () => ({ ...lbl, interval: resupplyIntervalPeriods }),
+      )
+      flag(
+        'R6.8 lastAffectedPeriod equals stockoutPeriod + 1',
+        label.lastAffectedPeriod === s + 1,
+        () => ({ ...lbl, stockoutPeriod: s }),
+      )
+      for (let p = f; p <= s; p++) {
+        flag(
+          'R6.2 received is 0 from first affected period through stockoutPeriod',
+          at.get(p)?.received === 0,
+          () => ({ ...lbl, period: p, received: at.get(p)?.received }),
+        )
+      }
+      flag(
+        'R6.2 received is positive at stockoutPeriod + 1',
+        (at.get(s + 1)?.received ?? 0) > 0,
+        () => ({ ...lbl, stockoutPeriod: s, received: at.get(s + 1)?.received }),
+      )
+      for (let p = f; p <= s; p++) {
+        const prev = at.get(p - 1)
+        const cur = at.get(p)
+        flag(
+          'R6.3 stockOnHand is non-increasing from F - 1 through stockoutPeriod',
+          prev !== undefined && cur !== undefined && cur.stockOnHand <= prev.stockOnHand,
+          () => ({ ...lbl, period: p, prev: prev?.stockOnHand, cur: cur?.stockOnHand }),
+        )
+      }
+      const before = at.get(s - 1)
+      flag(
+        'R6.9 consumed at stockoutPeriod equals stockOnHand before it',
+        atS !== undefined && before !== undefined && atS.consumed === before.stockOnHand,
+        () => ({ ...lbl, stockoutPeriod: s, consumed: atS?.consumed, before: before?.stockOnHand }),
+      )
+      flag(
+        'R9.9 consumed at stockoutPeriod is at most MAX_SERIES_DEMAND',
+        atS !== undefined && atS.consumed <= MAX_SERIES_DEMAND,
+        () => ({ ...lbl, stockoutPeriod: s, consumed: atS?.consumed, max: MAX_SERIES_DEMAND }),
+      )
     } else if (label.kind === 'silentFacility') {
       // R9.5
       for (const r of reports) {
@@ -154,25 +235,54 @@ const checkDataset = (ds: Dataset): void => {
   }
 
   for (const name of Object.keys(violations)) expect(violations[name], name).toEqual([])
+  return delayChecked
 }
 
 describe('Property 3: Fault labels are consistent with the data', () => {
   it('holds for random valid grids and any Seed', () => {
+    let runs = 0
+    let checkedRuns = 0
     fc.assert(
       fc.property(faultConfig, anySeed, (config, seed) => {
-        checkDataset(generate(seed, config))
+        runs++
+        const ds = generateOrInfeasible(seed, config)
+        if (ds === null) return
+        const checked = checkDataset(ds, config.resupplyIntervalPeriods)
+        if (hasStockoutLabel(ds) && checked > 0) checkedRuns++
       }),
       { numRuns: 100 },
     )
+    console.log(`P3 random grids: ${checkedRuns}/${runs} runs reached a delay label`)
+    expect(checkedRuns).toBeGreaterThanOrEqual(Math.ceil(MIN_SHARE * runs))
   })
 
   it('holds for the default config and any Seed', () => {
     fc.assert(
       fc.property(anySeed, (seed) => {
-        checkDataset(generate(seed, defaultSynthConfig))
+        checkDataset(generate(seed, defaultSynthConfig), defaultSynthConfig.resupplyIntervalPeriods)
       }),
       { numRuns: 100 },
     )
+  })
+
+  it('default config on Tuning_Seeds 1 to 20 generates delayCount delay labels that pass the checks', () => {
+    for (let seed = 1; seed <= 20; seed++) {
+      const ds = generate(seed, defaultSynthConfig)
+      const delays = ds.faultLabels.filter((l) => l.kind === 'delayedResupply')
+      expect(delays.length, `seed ${seed}`).toBe(defaultSynthConfig.delayCount)
+      const checked = checkDataset(ds, defaultSynthConfig.resupplyIntervalPeriods)
+      expect(checked, `seed ${seed}`).toBe(defaultSynthConfig.delayCount)
+    }
+  })
+
+  it('default config on Tuning_Seeds 1 to 20 satisfies the natural-decline invariant for every label', () => {
+    for (let seed = 1; seed <= 20; seed++) {
+      const ds = generate(seed, defaultSynthConfig)
+      expect(
+        naturalDeclineViolations(ds, defaultSynthConfig.resupplyIntervalPeriods),
+        `seed ${seed}`,
+      ).toEqual([])
+    }
   })
 })
 
@@ -323,12 +433,26 @@ const checkPartition = (
 
 describe('Property 4: Clean and spike series never stock out, and fault counts partition the grid', () => {
   it('holds for random valid grids and any Seed', () => {
+    let runs = 0
+    let checkedRuns = 0
     fc.assert(
       fc.property(faultConfig, anySeed, (config, seed) => {
-        checkPartition(seed, config, generate(seed, config), generate(seed, config))
+        runs++
+        const ds = generateOrInfeasible(seed, config)
+        if (ds === null) return
+        const again = generateOrInfeasible(seed, config)
+        // Generation is deterministic, so a second rejection cannot differ.
+        expect(again).not.toBeNull()
+        checkPartition(seed, config, ds, again as Dataset)
+        if (hasStockoutLabel(ds)) {
+          expect(naturalDeclineViolations(ds, config.resupplyIntervalPeriods)).toEqual([])
+          checkedRuns++
+        }
       }),
       { numRuns: 100 },
     )
+    console.log(`P4 random grids: ${checkedRuns}/${runs} runs reached a delay label`)
+    expect(checkedRuns).toBeGreaterThanOrEqual(Math.ceil(MIN_SHARE * runs))
   }, 60000)
 
   it('holds for the default config and any Seed', () => {

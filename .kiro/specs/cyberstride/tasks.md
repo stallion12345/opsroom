@@ -59,7 +59,7 @@ Requirement N is written RN. Property N refers to the numbered properties in des
     - _Requirements: R4.1, R4.2, R4.3, R4.4, R5.1, R5.2, R5.3, R5.4, R6.1, R6.2, R6.3, R6.4, R6.5, R7.1, R7.2, R7.3, R7.4, R7.5, R7.6, R8.1, R8.2, R8.3, R9.1, R9.2, R9.3, R10.1, R10.2, R10.3, R10.4, R10.5, R10.6, R11.1, R11.2, R11.3, R11.4, R11.5, R11.6, R12.1, R12.2, R12.3, R13.1, R13.2, R13.3, R13.4_
   - [x] 3.2 Implement `replaySeriesAt`, `forecastConsumption` and `periodsOfStock`
     - `replaySeriesAt` folds `stepSeries` over the stored reports at or before a period
-    - Forecast is max of Baseline mean, run mean (when the run is 1 or more) and `minConsumption`; `minConsumption` when there is no Baseline
+    - Forecast is max of Baseline mean and `minConsumption` for every breach run value (amended R14); `minConsumption` when there is no Baseline
     - `periodsOfStock` is `stockOnHand` divided by forecast, with no rounding, exactly 0 at zero stock, and null with no report
     - _Requirements: R14.1, R14.2, R14.3, R14.4, R15.1, R15.2, R15.3, R15.4, R15.5, R15.6, R23.1_
   - [x] 3.3 Wire `stepSeries` into `ingest` in `src/core/index.ts`
@@ -112,6 +112,7 @@ Requirement N is written RN. Property N refers to the numbered properties in des
   - [x] 5.2 Write integration tests in `src/core/index.test.ts`
     - A short multi-period scenario wiring `ingest` and `signalsAt`, an invalid Reading_Period, and a Reading_Period before any report
     - Extend the task 3.5 worked example with the signal-level checks: no Signal at periods 1 to 9; at period 10 a `consumptionShift` Signal and a `stockoutRisk` Signal, each with `raisedPeriod` 10 and `periodsOfStock` 6
+    - Note: these values hold under amended R14 (forecast = max(Baseline mean, `minConsumption`)). Periods 8 and 9 give `periodsOfStock` 12.1 and 10.6 (both at least 7, so no `stockoutRisk`), and period 10 gives 90/15 = 6 after the shift reset
     - _Requirements: R23.3, R23.4, R23.5_
   - [x] 5.3 Run `npm test`, `npm run build` and `npm run lint`; all three must pass before moving on
 
@@ -171,7 +172,7 @@ Requirement N is written RN. Property N refers to the numbered properties in des
     - **Property 11: Structural shift resets the baseline to the run's mean**
     - **Validates: Requirements R13.1, R13.2, R13.3, R13.4**
   - [x] 8.9 Write property test for the forecast
-    - **Property 12: Forecast consumption is the floored maximum of baseline and run mean**
+    - **Property 12: Forecast consumption is the floored baseline mean**
     - **Validates: Requirements R14.1, R14.2, R14.3, R14.4**
   - [x] 8.10 Write property test for periods of stock
     - **Property 13: Periods of stock is stock divided by forecast, never negative, monotone in stock**
@@ -220,6 +221,21 @@ Requirement N is written RN. Property N refers to the numbered properties in des
     - _Requirements: R25.1, R25.2, R25.3, R25.4, R25.6_
   - [x] 10.4 Final check: run `npm test`, `npm run build` and `npm run lint`; all three must pass
     - If a property test fails, report the shrunk counterexample and seed, and do not narrow generators or assertions to make it pass (R25.5)
+
+- [x] 11. Amend forecast consumption (R14)
+  - [x] 11.1 Remove the breach-run mean from `forecastConsumption` in `src/core/filter.ts` and update the dependent tests
+    - `forecastConsumption` returns `minConsumption` with no Baseline, otherwise max(Baseline mean, `minConsumption`) for every breachRun
+    - `src/core/filter-forecast.property.test.ts` (Property 12): assert exact equality to max(mean, minConsumption) for every breachRun, and add a check that changing `consumed` of reports inside an open breach run leaves the forecast unchanged; ≥ 100 runs
+    - `src/core/signals.test.ts` R17.2 fixed example: replay start becomes 9 (p8 70/10 = 7 not < 7; p9 50/10 = 5), naive scan still 3, forecast at p10 still 20; update the comments and the test name
+    - Property 13 and Property 15 tests: statements unchanged; keep the Property 15 `differing > 0` assertion; if it fails, stop and report, do not relax it
+    - Worked example (filter.test.ts) and 5.2 (index.test.ts): values unchanged; update comments only if they state the old rule
+    - Tool rule: rewrite source and test files whole; no string replacement; no shell file writes
+    - _Requirements: R14.1, R14.2, R14.3, R14.4, R15.1, R17.2_
+  - [x] 11.2 Run `npm run check`; all tests, build and lint must pass
+    - _Requirements: R14.1_
+  - [x] 11.3 Run the synth diagnosis on Tuning_Seeds 1 to 20 only, print the table in full, then STOP
+    - Command: `npx vitest run --config vitest.diagnosis.config.ts --disableConsoleIntercept`; never touch Held_Out_Seeds 101 to 120; do not run `npm run evaluate`; write no files
+    - _Requirements: R14.1_
 
 ## Notes
 
@@ -291,7 +307,10 @@ Requirement N is written RN. Property N refers to the numbered properties in des
     { "id": 54, "tasks": ["10.1"] },
     { "id": 55, "tasks": ["10.2"] },
     { "id": 56, "tasks": ["10.3"] },
-    { "id": 57, "tasks": ["10.4"] }
+    { "id": 57, "tasks": ["10.4"] },
+    { "id": 58, "tasks": ["11.1"] },
+    { "id": 59, "tasks": ["11.2"] },
+    { "id": 60, "tasks": ["11.3"] }
   ]
 }
 ```

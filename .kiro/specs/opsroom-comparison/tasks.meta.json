@@ -1,0 +1,563 @@
+{
+  "pbtResults": {
+    "2.1 Write property test for threshold parsing": {
+      "status": "passed",
+      "lastRunTimestamp": 1796175978437
+    },
+    "2.2 Write property test for naive config field overriding": {
+      "status": "passed",
+      "lastRunTimestamp": 1796176190195
+    },
+    "5.1 Write property test for prefix-consistency of Opsroom and naive presence": {
+      "status": "passed",
+      "lastRunTimestamp": 1796176382185
+    },
+    "11.1 Write property test for running false-action count correctness": {
+      "status": "passed",
+      "lastRunTimestamp": 1796177042829
+    },
+    "11.4 Write property test for fault-label row field carry-over": {
+      "status": "passed",
+      "lastRunTimestamp": 1796233838454
+    }
+  },
+  "executionHistory": {
+    "1. Create naive-threshold parsing and naive-config helpers in `src/opsroom/comparison.ts`": [
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175795379
+      },
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175811275
+      },
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175874373
+      }
+    ],
+    "2.1 Write property test for threshold parsing": [
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175795692
+      },
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175875305
+      },
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796176016449
+      }
+    ],
+    "2.2 Write property test for naive config field overriding": [
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175795848
+      },
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796176017706
+      },
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796176222357
+      }
+    ],
+    "3. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175796045
+      },
+      {
+        "executionId": "bfe070b3-f753-4846-a90a-b18d7ba88db9",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796234236285
+      },
+      {
+        "executionId": "bfe070b3-f753-4846-a90a-b18d7ba88db9",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796234353975
+      }
+    ],
+    "4. Add Opsroom and naive per-series presence helpers to `src/opsroom/comparison.ts`": [
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175796732
+      },
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175876475
+      },
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796176016801
+      }
+    ],
+    "5.1 Write property test for prefix-consistency of Opsroom and naive presence": [
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175796943
+      },
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796176223980
+      },
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796176415505
+      }
+    ],
+    "5.2 Write property test for naive sweep slice matching `naiveFlagSweep`": [
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175797821
+      },
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796176019768
+      },
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796176222661
+      }
+    ],
+    "5.3 Write unit test for naive-sweep memoisation": [
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175798053
+      },
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796176020850
+      },
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796176601551
+      }
+    ],
+    "6. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175798265
+      },
+      {
+        "executionId": "bfe070b3-f753-4846-a90a-b18d7ba88db9",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796234414504
+      }
+    ],
+    "7. Add first-action-period and eligible-series helpers to `src/opsroom/comparison.ts`": [
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175798559
+      },
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796176021827
+      },
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796176223381
+      }
+    ],
+    "8.1 Write property test for first-action-period correctness": [
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175798754
+      },
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796176416972
+      },
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796176602070
+      }
+    ],
+    "8.2 Write property test for first-action-period monotonicity": [
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175798972
+      },
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796176602592
+      },
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796176822728
+      }
+    ],
+    "9. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175799192
+      },
+      {
+        "executionId": "bfe070b3-f753-4846-a90a-b18d7ba88db9",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796234463281
+      }
+    ],
+    "10. Add running false-action count and fault-label row builders to `src/opsroom/comparison.ts`": [
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175799526
+      },
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796176225331
+      },
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796176416048
+      }
+    ],
+    "11.1 Write property test for running false-action count correctness": [
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175799802
+      },
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796176827052
+      },
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796177092171
+      }
+    ],
+    "11.2 Write property test for double-condition naive flags counting once": [
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175800025
+      },
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796177094323
+      },
+      {
+        "executionId": "bfe070b3-f753-4846-a90a-b18d7ba88db9",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796233334834
+      }
+    ],
+    "11.3 Write property test for running false-action count monotonicity": [
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175800298
+      },
+      {
+        "executionId": "bfe070b3-f753-4846-a90a-b18d7ba88db9",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796233386810
+      },
+      {
+        "executionId": "bfe070b3-f753-4846-a90a-b18d7ba88db9",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796233531159
+      }
+    ],
+    "11.4 Write property test for fault-label row field carry-over": [
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175800587
+      },
+      {
+        "executionId": "bfe070b3-f753-4846-a90a-b18d7ba88db9",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796233584221
+      },
+      {
+        "executionId": "bfe070b3-f753-4846-a90a-b18d7ba88db9",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796233866075
+      }
+    ],
+    "11.5 Write unit tests for unavailable-naive propagation in fault-label rows": [
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175800914
+      },
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796176603735
+      },
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796176823541
+      }
+    ],
+    "12. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175801153
+      },
+      {
+        "executionId": "bfe070b3-f753-4846-a90a-b18d7ba88db9",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796234512534
+      }
+    ],
+    "13. Add top-level `comparisonView` assembly function to `src/opsroom/comparison.ts`": [
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175801394
+      },
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796176418424
+      },
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796176601851
+      }
+    ],
+    "14. Write a cross-check property test against `evaluate.ts`'s own false-action definition": [
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175801681
+      },
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796176604868
+      },
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796176824606
+      }
+    ],
+    "15. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175801939
+      },
+      {
+        "executionId": "bfe070b3-f753-4846-a90a-b18d7ba88db9",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796234559065
+      }
+    ],
+    "16. Create `src/opsroom/ComparisonStrip.tsx`": [
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175802220
+      },
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796176605983
+      },
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796176826166
+      }
+    ],
+    "17.1 Write unit test for false-action label wording": [
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175802446
+      },
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796176829063
+      },
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796177092547
+      }
+    ],
+    "17.2 Write unit test for unavailable-naive rendering": [
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175802677
+      },
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796177096093
+      },
+      {
+        "executionId": "bfe070b3-f753-4846-a90a-b18d7ba88db9",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796234045118
+      }
+    ],
+    "17.3 Write unit test for empty fault-label list": [
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175802932
+      },
+      {
+        "executionId": "bfe070b3-f753-4846-a90a-b18d7ba88db9",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796234045647
+      },
+      {
+        "executionId": "bfe070b3-f753-4846-a90a-b18d7ba88db9",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796234176607
+      }
+    ],
+    "18. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175803231
+      },
+      {
+        "executionId": "bfe070b3-f753-4846-a90a-b18d7ba88db9",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796234618971
+      }
+    ],
+    "19. Add comparison-strip styling to `src/App.css`": [
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175803472
+      },
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796176829363
+      },
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796177093863
+      }
+    ],
+    "20. Wire `ComparisonStrip` into `src/App.tsx`": [
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175803741
+      },
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796177096396
+      },
+      {
+        "executionId": "bfe070b3-f753-4846-a90a-b18d7ba88db9",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796234779082
+      }
+    ],
+    "21. Final checkpoint - Run `npm run check`; tests, build and lint must pass; then STOP": [
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175804015
+      },
+      {
+        "executionId": "bfe070b3-f753-4846-a90a-b18d7ba88db9",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796234781138
+      },
+      {
+        "executionId": "bfe070b3-f753-4846-a90a-b18d7ba88db9",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796234979937
+      }
+    ],
+    "2. Write property tests for threshold parsing and naive config": [
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796176222861
+      }
+    ],
+    "5. Write property tests for presence derivation and naive sweep slicing": [
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796176602344
+      }
+    ],
+    "8. Write property tests for first-action-period behaviour": [
+      {
+        "executionId": "0f85941b-6b8c-46e4-987d-cc7aa6f9200e",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796176823123
+      }
+    ],
+    "11. Write property tests for running false-action counts and fault-label rows": [
+      {
+        "executionId": "bfe070b3-f753-4846-a90a-b18d7ba88db9",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796233866869
+      }
+    ],
+    "17. Write unit tests for `ComparisonStrip`": [
+      {
+        "executionId": "bfe070b3-f753-4846-a90a-b18d7ba88db9",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796234177045
+      }
+    ]
+  }
+}

@@ -1,4 +1,6 @@
 import { defaultConfig } from '../core/config'
+import { signalKey } from '../core/escalation'
+import type { EscalationResult, Level, LifecycleState } from '../core/escalation'
 import { forecastConsumption, periodsOfStock } from '../core/filter'
 import type { Signal, SignalKind, State } from '../core/types'
 import type { Dataset } from '../synth/generate'
@@ -227,8 +229,39 @@ export const stockFacts = (
     },
     { label: 'Last report', value: latest === undefined ? 'n/a' : `P${pad3(latest.period)}` },
     { label: 'Owner', value: `Facility ${resolved.facilityId}` },
-    { label: 'Escalation', value: 'not built yet' },
   ]
+}
+
+export type EscalationViewModel = {
+  readonly stateLabel: 'Open' | 'Acknowledged' | 'Resolved'
+  readonly levelLabel: 'LGA logistics officer' | 'State store officer'
+  readonly overdueLabel: string | null
+  readonly canAcknowledge: boolean
+}
+
+const STATE_LABELS: Readonly<Record<LifecycleState, EscalationViewModel['stateLabel']>> = {
+  open: 'Open',
+  acknowledged: 'Acknowledged',
+  resolved: 'Resolved',
+}
+
+const LEVEL_LABELS: Readonly<Record<Level, EscalationViewModel['levelLabel']>> = {
+  0: 'LGA logistics officer',
+  1: 'State store officer',
+}
+
+export const escalationViewModel = (
+  result: EscalationResult | null,
+): EscalationViewModel | null => {
+  if (result === null) {
+    return null
+  }
+  return {
+    stateLabel: STATE_LABELS[result.state],
+    levelLabel: LEVEL_LABELS[result.level],
+    overdueLabel: result.overdue ? 'Overdue' : null,
+    canAcknowledge: result.state === 'open',
+  }
 }
 
 export type DetailContent = {
@@ -238,6 +271,8 @@ export type DetailContent = {
   readonly why: ReadonlyArray<WhyLine>
   readonly facts: ReadonlyArray<StockFact>
   readonly noActiveSignalText: string | null
+  readonly escalation: EscalationViewModel | null
+  readonly signalKey: string | null
 }
 
 export const detailContent = (
@@ -245,6 +280,7 @@ export const detailContent = (
   state: State,
   signals: ReadonlyArray<Signal>,
   period: number,
+  escalation: EscalationResult | null = null,
 ): DetailContent | null => {
   if (resolved === null) {
     return null
@@ -265,6 +301,8 @@ export const detailContent = (
     facts: stockFacts(resolved, trace),
     noActiveSignalText:
       resolved.signal === null && !anyActive ? 'No active signal for this series.' : null,
+    escalation: escalationViewModel(escalation),
+    signalKey: resolved.signal === null ? null : signalKey(resolved.signal),
   }
 }
 

@@ -48,12 +48,14 @@ export const Header = (props: HeaderProps) => {
       <div className="header-title">
         <h1>OPSROOM</h1>
         <span>LGA demo</span>
+        <span className="inspired-label">Inspired by Project Cybersyn</span>
         <strong className="synthetic-label">{SYNTHETIC_LABEL}</strong>
       </div>
       <div className="header-controls">
         <label>
           Scenario
           <select
+            className="hw"
             value={scenario}
             onChange={(e) => {
               const found = scenarios.find((s) => s.id === e.target.value)
@@ -70,6 +72,7 @@ export const Header = (props: HeaderProps) => {
         <label>
           Seed
           <select
+            className="hw"
             value={seed}
             onChange={(e) => {
               onSeed(Number(e.target.value))
@@ -84,18 +87,23 @@ export const Header = (props: HeaderProps) => {
         </label>
         <button
           type="button"
+          className="toggle"
           aria-pressed={playing}
           disabled={atEnd && !playing}
           onClick={playing ? onPause : onPlay}
         >
-          {playing ? 'Pause' : 'Play'}
+          <span className="toggle-track" aria-hidden="true">
+            <span className="toggle-knob" />
+          </span>
+          <span className="toggle-text">{playing ? 'Pause' : 'Play'}</span>
         </button>
-        <button type="button" disabled={atEnd} onClick={onStep}>
+        <button type="button" className="hw" disabled={atEnd} onClick={onStep}>
           Step
         </button>
         <label>
           Speed
           <select
+            className="hw"
             value={speed}
             onChange={(e) => {
               const n = Number(e.target.value)

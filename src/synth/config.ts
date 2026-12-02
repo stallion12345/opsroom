@@ -16,13 +16,20 @@ export type SynthConfig = {
   readonly naiveConsumptionLimit: number
   readonly maxFalseActionRate: number
   readonly tuningCandidateCount: number // positive integer, default 12 (R2.7, R14.8)
-  readonly openingStock: ReadonlyArray<number> | number // per-series array, or one value for all series
+  // 'deliveryTarget' (the default, Decision 34): each series starts at its Delivery_Target.
+  // A number applies to every series; an array gives one value per series (R2.7, R3.5).
+  readonly openingStock: ReadonlyArray<number> | number | 'deliveryTarget'
 }
 
-// Starting values. naiveStockLevel, naiveConsumptionLimit, maxFalseActionRate and
-// openingStock are initial choices that may be adjusted when the Generator and
-// tuning exist. openingStock is large enough that clean series start well stocked.
-// safetyPeriods equals defaultConfig.leadTimePeriods, the lowest value R2.7 allows.
+// Starting values. naiveStockLevel, naiveConsumptionLimit and maxFalseActionRate
+// are initial choices that may be adjusted when the Generator and tuning exist.
+// safetyPeriods is 10, 3 above the lowest value R2.7 allows
+// (defaultConfig.leadTimePeriods). With 7, 81 percent of the false stockoutRisk
+// signals on clean series came one period before a delivery, at 4.5 to 7.0
+// periods of cover (Decision 32).
+// openingStock is 'deliveryTarget': each series starts at its Delivery_Target,
+// (resupplyIntervalPeriods + safetyPeriods) x baseRate rounded up, the stock
+// level a normal delivery tops up to (Decision 34).
 export const defaultSynthConfig: SynthConfig = {
   facilityCount: 12,
   commodityCount: 4,
@@ -32,14 +39,14 @@ export const defaultSynthConfig: SynthConfig = {
   silentCount: 1,
   spikeCount: 2,
   resupplyIntervalPeriods: 7,
-  safetyPeriods: 7,
+  safetyPeriods: 10,
   surgeFactor: 2.5,
   spikeFactor: 4,
   naiveStockLevel: 20,
   naiveConsumptionLimit: 50,
   maxFalseActionRate: 0.05,
   tuningCandidateCount: 12,
-  openingStock: 1000,
+  openingStock: 'deliveryTarget',
 }
 
 const MAX_STOCK = 999_999_999
@@ -117,7 +124,9 @@ export const validateSynthConfig = (config: SynthConfig): void => {
   }
 
   const stock = c.openingStock
-  if (Array.isArray(stock)) {
+  if (stock === 'deliveryTarget') {
+    // Resolved per series by the Generator once the base rate is drawn.
+  } else if (Array.isArray(stock)) {
     const expected = (c.facilityCount as number) * (c.commodityCount as number)
     if (stock.length !== expected) {
       fail(
@@ -134,7 +143,10 @@ export const validateSynthConfig = (config: SynthConfig): void => {
       }
     }
   } else if (!isStock(stock)) {
-    fail('openingStock', `must be an integer from 0 to ${MAX_STOCK}`)
+    fail(
+      'openingStock',
+      `must be 'deliveryTarget' or an integer from 0 to ${MAX_STOCK}`,
+    )
   }
 }
 

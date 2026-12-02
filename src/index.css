@@ -1,14 +1,25 @@
 :root {
-  --bg: #0e1317;
-  --panel: #151c22;
-  --border: #26323b;
-  --text: #e9eef1;
-  --muted: #a3b0ba;
-  --action: #f5b942;
-  --advisory: #8fb4d9;
-  --calm: #6ccbc1;
+  /* CRT palette */
+  --bg: #0a0f0a;
+  --panel: #111a11;
+  --border: #4f7a4f;
+  --control: #2a3b2a;
+  --text: #d9f0d0;
+  --muted: #93b98d;
+  --action: #ffb000;
+  --advisory: #7fc8e0;
+  --calm: #5fe07a;
+
+  /* Naive_Card palette */
+  --naive-bg: #f4f6f8;
+  --naive-head: #e3e8ee;
+  --naive-text: #1a2330;
+  --naive-muted: #4a5565;
+  --naive-border: #6f7a8a;
+  --naive-accent: #1f5fbf;
+
   --font: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
   color-scheme: dark;
 }
 

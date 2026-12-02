@@ -185,11 +185,13 @@ describe('R17.2: raisedPeriod follows the filter replay, not a stock-only scan',
   // p1..p7: consumed 10, stock 150,140,...,90 -> baseline mean 10, variance 0.
   // p8..p10: consumed 20 (> 10 + 3*max(0,1) = 13): breach runs 1,2, then 3 = persistK,
   //   so a structural shift is confirmed at p10 with baseline mean 20. Stock 70, 50, 30.
-  // Replay Periods_Of_Stock as of each report (leadTime 7):
+  // Replay Periods_Of_Stock as of each report (leadTime 7); the forecast is the floored
+  // baseline mean, so the open breach run does not raise it:
   //   p6: 100/10 = 10      p7: 90/10 = 9  (not at risk)
-  //   p8: breachRun 1, F = max(10, runMean 20) = 20 -> 70/20 = 3.5 (at risk)
-  //   p9: breachRun 2, F = 20 -> 50/20 = 2.5          p10: baseline 20, F = 20 -> 30/20 = 1.5
-  //   The risk run therefore starts at p8 => replay raisedPeriod = 8.
+  //   p8: breachRun 1, F = baseline 10 -> 70/10 = 7 (not < 7, not at risk)
+  //   p9: breachRun 2, F = 10 -> 50/10 = 5 (at risk)
+  //   p10: shift confirmed, baseline 20, F = 20 -> 30/20 = 1.5 (at risk)
+  //   The risk run therefore starts at p9 => replay raisedPeriod = 9.
   // Naive scan with the current F = 20 applied to every earlier report:
   //   p7 90/20 = 4.5, p6 5, p5 5.5, p4 6, p3 6.5 (all < 7), p2 140/20 = 7 (not < 7) => start p3.
   const s = build([
@@ -204,7 +206,7 @@ describe('R17.2: raisedPeriod follows the filter replay, not a stock-only scan',
     [9, 50, 20, 0],
     [10, 30, 20, 0],
   ])
-  it('replay gives 8 while a naive scan gives 3', () => {
+  it('replay gives 9 while a naive scan gives 3', () => {
     const out = stockSignals(s, 10, cfg)
     expect(out).toHaveLength(1)
     expect(out[0].kind).toBe('stockoutRisk')
@@ -218,7 +220,7 @@ describe('R17.2: raisedPeriod follows the filter replay, not a stock-only scan',
     }
     const naiveStart = s.reports[i].period
 
-    expect(replayStart).toBe(8)
+    expect(replayStart).toBe(9)
     expect(naiveStart).toBe(3)
     expect(replayStart).not.toBe(naiveStart)
   })

@@ -5,7 +5,7 @@ import type { SynthConfig } from './config'
 import { aggregate, evaluateSeed } from './evaluate'
 import type { EvaluationResult, ToolAggregate } from './evaluate'
 import { generate } from './generate'
-import type { Candidate } from './tune'
+import type { Candidate, NaiveCandidate } from './tune'
 
 export const HONESTY_STATEMENT =
   'Synthetic data. Not clinical advice. Real reporting is usually slower than one report per period.'
@@ -26,13 +26,32 @@ export type Report = {
   readonly statement: string
 }
 
+// How the Cyberstride candidate was chosen. `limitedSelection` is passed by the
+// evaluate script. When it is omitted, formatReport and reportToJson emit
+// exactly what they emitted before this type existed.
+export type SelectionInfo = {
+  readonly meetsMaxFalseActionRate: boolean
+  // 'maxRecallWithinLimit' is the normal rule. 'lowestFalseActionRate' is the
+  // fallback used when no candidate meets the limit.
+  readonly selectionRule: 'maxRecallWithinLimit' | 'lowestFalseActionRate'
+  readonly maxFalseActionRate: number
+  // Tuning-seed false action rate of the selected candidate.
+  readonly tuningFalseActionRate: number | null
+}
+
 export const report = (
   tuned: Candidate | null | undefined,
+  tunedNaive: NaiveCandidate | null | undefined,
   heldOutSeeds: ReadonlyArray<number>,
   synthConfig: SynthConfig,
 ): Report => {
   validateSynthConfig(synthConfig)
-  if (tuned === null || tuned === undefined) {
+  if (
+    tuned === null ||
+    tuned === undefined ||
+    tunedNaive === null ||
+    tunedNaive === undefined
+  ) {
     throw new Error('tuned values are required')
   }
   for (const seed of heldOutSeeds) {
@@ -53,8 +72,8 @@ export const report = (
   const coreConfig = buildConfig(tuned.core)
   const evalConfig: SynthConfig = {
     ...synthConfig,
-    naiveStockLevel: tuned.naiveStockLevel,
-    naiveConsumptionLimit: tuned.naiveConsumptionLimit,
+    naiveStockLevel: tunedNaive.naiveStockLevel,
+    naiveConsumptionLimit: tunedNaive.naiveConsumptionLimit,
   }
   const results: EvaluationResult[] = heldOutSeeds.map((seed) =>
     evaluateSeed(generate(seed, synthConfig), coreConfig, evalConfig),
@@ -66,8 +85,8 @@ export const report = (
     tuned: { ...tuned, core: { ...tuned.core } },
     coreConfig,
     naiveThresholds: {
-      naiveStockLevel: tuned.naiveStockLevel,
-      naiveConsumptionLimit: tuned.naiveConsumptionLimit,
+      naiveStockLevel: tunedNaive.naiveStockLevel,
+      naiveConsumptionLimit: tunedNaive.naiveConsumptionLimit,
     },
     cyberstride: agg.cyberstride,
     naive: agg.naive,
@@ -146,6 +165,7 @@ const list = (values: ReadonlyArray<number>): string => values.join(', ')
 export const formatReport = (
   report: Report,
   tuningSeeds: ReadonlyArray<number>,
+  selection?: SelectionInfo,
 ): string => {
   const lines: string[] = []
   lines.push('# Evaluation results')
@@ -159,6 +179,18 @@ export const formatReport = (
   lines.push('')
   lines.push('## Chosen configuration')
   lines.push('')
+  if (selection !== undefined) {
+    if (selection.meetsMaxFalseActionRate) {
+      lines.push(
+        `Selected candidate meets maxFalseActionRate ${String(selection.maxFalseActionRate)} on the tuning seeds (selection rule: ${selection.selectionRule}; tuning false action rate ${fixed(selection.tuningFalseActionRate)}).`,
+      )
+    } else {
+      lines.push(
+        `**Selected candidate does NOT meet maxFalseActionRate ${String(selection.maxFalseActionRate)}** (lowest tuning false action rate ${fixed(selection.tuningFalseActionRate)}; selection rule: ${selection.selectionRule}). It was chosen on tuning seeds only and then evaluated on the held-out seeds.`,
+      )
+    }
+    lines.push('')
+  }
   lines.push('### Cyberstride overrides')
   lines.push('')
   const overrides = overrideEntries(report.tuned.core)
@@ -232,6 +264,7 @@ export const formatReport = (
 export const reportToJson = (
   report: Report,
   tuningSeeds: ReadonlyArray<number>,
+  selection?: SelectionInfo,
 ): string => {
   const overrides: Record<string, number> = {}
   for (const [key, v] of overrideEntries(report.tuned.core)) overrides[key] = v
@@ -255,6 +288,14 @@ export const reportToJson = (
     statement: report.statement,
     tuningSeeds: [...tuningSeeds],
     heldOutSeeds: [...report.seeds],
+    ...(selection === undefined
+      ? {}
+      : {
+          meetsMaxFalseActionRate: selection.meetsMaxFalseActionRate,
+          selectionRule: selection.selectionRule,
+          maxFalseActionRate: selection.maxFalseActionRate,
+          tuningFalseActionRate: selection.tuningFalseActionRate,
+        }),
     chosen: {
       cyberstrideOverrides: overrides,
       cyberstrideConfig: configOut,

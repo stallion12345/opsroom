@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useReducer } from 'react'
+import type { AckEvent, Observation } from '../core/escalation'
 import type { Signal, State } from '../core/types'
 import type { Dataset } from '../synth/generate'
 import { toggleSelection } from './detail'
@@ -10,6 +11,7 @@ import {
   initSimulation,
   lastPeriod,
   signalsFor,
+  statesThrough,
 } from './simulation'
 import type { Simulation } from './simulation'
 
@@ -29,6 +31,8 @@ export type UseSimulation = {
   speed: Speed
   scenario: ScenarioId
   seed: number
+  escalationHistory: ReadonlyArray<Observation>
+  ackList: ReadonlyArray<AckEvent>
   select(next: NonNullable<Selection>): void
   play(): void
   pause(): void
@@ -37,17 +41,20 @@ export type UseSimulation = {
   scrubTo(p: number): void
   setScenario(id: ScenarioId): void
   setSeed(n: number): void
+  acknowledge(signalKey: string): void
 }
 
-type HookState = {
+export type HookState = {
   readonly sim: Simulation
   readonly previousSim: Simulation | null
   readonly playing: boolean
   readonly speed: Speed
   readonly selection: Selection
+  readonly escalationHistory: ReadonlyArray<Observation>
+  readonly ackList: ReadonlyArray<AckEvent>
 }
 
-type Action =
+export type Action =
   | { readonly type: 'select'; readonly next: NonNullable<Selection> }
   | { readonly type: 'play' }
   | { readonly type: 'pause' }
@@ -56,29 +63,45 @@ type Action =
   | { readonly type: 'scrubTo'; readonly period: number }
   | { readonly type: 'setScenario'; readonly scenario: ScenarioId }
   | { readonly type: 'setSeed'; readonly seed: number }
+  | { readonly type: 'acknowledge'; readonly signalKey: string }
 
-const init = (): HookState => ({
-  sim: initSimulation(DEFAULT_SEED, DEFAULT_SCENARIO),
-  previousSim: null,
-  playing: false,
-  speed: 1,
-  selection: null,
+const observationFor = (sim: Simulation): Observation => ({
+  period: sim.period,
+  signals: signalsFor(sim),
 })
+
+export const init = (): HookState => {
+  const sim = initSimulation(DEFAULT_SEED, DEFAULT_SCENARIO)
+  return {
+    sim,
+    previousSim: null,
+    playing: false,
+    speed: 1,
+    selection: null,
+    escalationHistory: [observationFor(sim)],
+    ackList: [],
+  }
+}
 
 const moveTo = (state: HookState, target: number): HookState => {
   const sim = advanceTo(state.sim, target)
   const atEnd = sim.period >= lastPeriod(sim)
   const previousSim =
     sim.period !== state.sim.period ? state.sim : state.previousSim
+  const added = statesThrough(state.sim, target).map(observationFor)
   return {
     ...state,
     sim,
     previousSim,
+    escalationHistory:
+      added.length === 0
+        ? state.escalationHistory
+        : [...state.escalationHistory, ...added],
     playing: atEnd ? false : state.playing,
   }
 }
 
-const reducer = (state: HookState, action: Action): HookState => {
+export const reducer = (state: HookState, action: Action): HookState => {
   switch (action.type) {
     case 'play':
       if (state.sim.period >= lastPeriod(state.sim)) return state
@@ -94,31 +117,55 @@ const reducer = (state: HookState, action: Action): HookState => {
       return { ...state, speed: action.speed }
     case 'scrubTo':
       return moveTo(state, action.period)
-    case 'setScenario':
+    case 'setScenario': {
+      const next = initSimulation(state.sim.seed, action.scenario)
       return {
         ...state,
         playing: false,
         previousSim: null,
         selection: null,
-        sim: initSimulation(state.sim.seed, action.scenario),
+        sim: next,
+        escalationHistory: [observationFor(next)],
+        ackList: [],
       }
-    case 'setSeed':
+    }
+    case 'setSeed': {
       if (!seeds.includes(action.seed)) return state
+      const next = initSimulation(action.seed, state.sim.scenario)
       return {
         ...state,
         playing: false,
         previousSim: null,
         selection: null,
-        sim: initSimulation(action.seed, state.sim.scenario),
+        sim: next,
+        escalationHistory: [observationFor(next)],
+        ackList: [],
       }
+    }
     case 'select':
       return { ...state, selection: toggleSelection(state.selection, action.next) }
+    case 'acknowledge':
+      return {
+        ...state,
+        ackList: [
+          ...state.ackList,
+          { type: 'ack', signalKey: action.signalKey, period: state.sim.period },
+        ],
+      }
   }
 }
 
 export const useSimulation = (): UseSimulation => {
   const [state, dispatch] = useReducer(reducer, undefined, init)
-  const { sim, previousSim, playing, speed, selection } = state
+  const {
+    sim,
+    previousSim,
+    playing,
+    speed,
+    selection,
+    escalationHistory,
+    ackList,
+  } = state
 
   useEffect(() => {
     if (!playing) return undefined
@@ -160,6 +207,9 @@ export const useSimulation = (): UseSimulation => {
   const setSeed = useCallback((n: number) => {
     dispatch({ type: 'setSeed', seed: n })
   }, [])
+  const acknowledge = useCallback((signalKey: string) => {
+    dispatch({ type: 'acknowledge', signalKey })
+  }, [])
 
   return {
     period: sim.period,
@@ -173,6 +223,8 @@ export const useSimulation = (): UseSimulation => {
     speed,
     scenario: sim.scenario,
     seed: sim.seed,
+    escalationHistory,
+    ackList,
     select,
     play,
     pause,
@@ -181,5 +233,6 @@ export const useSimulation = (): UseSimulation => {
     scrubTo,
     setScenario,
     setSeed,
+    acknowledge,
   }
 }

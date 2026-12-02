@@ -1,0 +1,382 @@
+{
+  "pbtResults": {
+    "3.2 Write property test for scrub consistency": {
+      "status": "passed",
+      "lastRunTimestamp": 1796174070103
+    },
+    "3.4 Write property test for selected-escalation matching": {
+      "status": "passed",
+      "lastRunTimestamp": 1796174722947
+    }
+  },
+  "executionHistory": {
+    "1.1 Extend `simulation.ts` with an internal helper that yields newly ingested simulation states": [
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796173584519
+      },
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796173602697
+      },
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796173657624
+      }
+    ],
+    "1.2 Add `escalationHistory` and `ackList` to the simulation hook's state and reducer": [
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796173584848
+      },
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796173658478
+      },
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796173786918
+      }
+    ],
+    "1.3 Write property test for history growth and no-duplicate invariant": [
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796173585098
+      },
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796173787504
+      },
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796173927294
+      }
+    ],
+    "1.4 Write property test for scrub-backward-then-forward prefix preservation": [
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796173585339
+      },
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796173929126
+      },
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796174130037
+      }
+    ],
+    "1.5 Write property test for acknowledge append behavior": [
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796173585871
+      },
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796174133078
+      },
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796174458126
+      }
+    ],
+    "1.6 Write property test for reset-on-scenario/seed-change": [
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796173586115
+      },
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796174463643
+      },
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796174769971
+      }
+    ],
+    "2. Checkpoint — ensure history/ack reducer tests pass": [
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796173586300
+      },
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796174772063
+      },
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175026661
+      }
+    ],
+    "3.1 Add `escalationView` and `selectedEscalation` to `selectors.ts`": [
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796173586538
+      },
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796173788376
+      },
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796173927573
+      }
+    ],
+    "3.2 Write property test for scrub consistency": [
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796173586722
+      },
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796173930242
+      },
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796174130644
+      }
+    ],
+    "3.3 Write property test for selector purity": [
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796173586904
+      },
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796174133854
+      },
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796174458694
+      }
+    ],
+    "3.4 Write property test for selected-escalation matching": [
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796173587100
+      },
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796174464821
+      },
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796174770369
+      }
+    ],
+    "3.5 Write unit tests for `selectedEscalation` null cases": [
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796173587311
+      },
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796174532512
+      },
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796174770657
+      }
+    ],
+    "4. Checkpoint — ensure selector tests pass": [
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796173587620
+      },
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175027436
+      },
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175078908
+      }
+    ],
+    "5.1 Add the escalation view model to `detail.ts`": [
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796173587803
+      },
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796173931040
+      },
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796174131591
+      }
+    ],
+    "5.2 Write unit tests for `escalationViewModel`": [
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796173588034
+      },
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796174135307
+      },
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796174460076
+      }
+    ],
+    "6. Checkpoint — ensure detail view-model tests pass": [
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796173588269
+      },
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175028364
+      },
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175080028
+      }
+    ],
+    "7.1 Render escalation state and the Acknowledge button in `DetailPanel.tsx`": [
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796173588477
+      },
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796174136171
+      },
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796174461316
+      }
+    ],
+    "7.2 Add CSS for the Acknowledge button and overdue label": [
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796173588808
+      },
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796174137088
+      },
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796174462579
+      }
+    ],
+    "8.1 Wire `App.tsx` to pass escalation data and the acknowledge callback": [
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796173589028
+      },
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796174465808
+      },
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796174771296
+      }
+    ],
+    "8.2 Final checkpoint — run `npm run check`": [
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796173589258
+      },
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175080614
+      },
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175294021
+      }
+    ],
+    "5. Detail view model": [
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796174460466
+      }
+    ],
+    "7. Detail panel rendering and styling": [
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796174462981
+      }
+    ],
+    "1. Simulation hook: history and ack accumulation": [
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796174770960
+      }
+    ],
+    "8. Wire-up and final checkpoint": [
+      {
+        "executionId": "6a764e21-5557-4b94-ae1a-7294b8b0e0a0",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796175294375
+      }
+    ]
+  }
+}

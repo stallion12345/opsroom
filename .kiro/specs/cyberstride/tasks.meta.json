@@ -754,6 +754,49 @@
         "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
         "timestamp": 1795976211736
       }
+    ],
+    "11.1 Remove the breach-run mean from `forecastConsumption` in `src/core/filter.ts` and update the dependent tests": [
+      {
+        "executionId": "93093ed5-7215-4928-bbfb-95c790dcad38",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796171583051
+      },
+      {
+        "executionId": "93093ed5-7215-4928-bbfb-95c790dcad38",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796171922472
+      }
+    ],
+    "11.2 Run `npm run check`; all tests, build and lint must pass": [
+      {
+        "executionId": "93093ed5-7215-4928-bbfb-95c790dcad38",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796171923027
+      },
+      {
+        "executionId": "93093ed5-7215-4928-bbfb-95c790dcad38",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796172092597
+      }
+    ],
+    "11.3 Run the synth diagnosis on Tuning_Seeds 1 to 20 only, print the table in full, then STOP": [
+      {
+        "executionId": "93093ed5-7215-4928-bbfb-95c790dcad38",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796172094053
+      },
+      {
+        "executionId": "93093ed5-7215-4928-bbfb-95c790dcad38",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796172263538
+      }
+    ],
+    "11. Amend forecast consumption (R14)": [
+      {
+        "executionId": "93093ed5-7215-4928-bbfb-95c790dcad38",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796172264064
+      }
     ]
   }
 }

@@ -1,0 +1,261 @@
+{
+  "pbtResults": {
+    "2.1 Write property test for the line format": {
+      "status": "passed",
+      "lastRunTimestamp": 1796235571531
+    },
+    "2.2 Write property test for one line per report at the period": {
+      "status": "passed",
+      "lastRunTimestamp": 1796235740060
+    },
+    "2.3 Write property test for stable order": {
+      "status": "passed",
+      "lastRunTimestamp": 1796235975455
+    },
+    "2.4 Write property test for padding round-trip": {
+      "status": "passed",
+      "lastRunTimestamp": 1796236216680
+    },
+    "2.5 Write property test for input immutability": {
+      "status": "passed",
+      "lastRunTimestamp": 1796236353652
+    }
+  },
+  "executionHistory": {
+    "1. Create the pure helper `src/opsroom/ticker.ts`": [
+      {
+        "executionId": "a23a1b7f-6c2b-49ea-b34d-24b26cf5c48d",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796235304397
+      },
+      {
+        "executionId": "a23a1b7f-6c2b-49ea-b34d-24b26cf5c48d",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796235318617
+      },
+      {
+        "executionId": "a23a1b7f-6c2b-49ea-b34d-24b26cf5c48d",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796235405934
+      }
+    ],
+    "2.1 Write property test for the line format": [
+      {
+        "executionId": "a23a1b7f-6c2b-49ea-b34d-24b26cf5c48d",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796235304982
+      },
+      {
+        "executionId": "a23a1b7f-6c2b-49ea-b34d-24b26cf5c48d",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796235406642
+      },
+      {
+        "executionId": "a23a1b7f-6c2b-49ea-b34d-24b26cf5c48d",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796235603142
+      }
+    ],
+    "2.2 Write property test for one line per report at the period": [
+      {
+        "executionId": "a23a1b7f-6c2b-49ea-b34d-24b26cf5c48d",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796235305643
+      },
+      {
+        "executionId": "a23a1b7f-6c2b-49ea-b34d-24b26cf5c48d",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796235676234
+      },
+      {
+        "executionId": "a23a1b7f-6c2b-49ea-b34d-24b26cf5c48d",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796235757795
+      }
+    ],
+    "2.3 Write property test for stable order": [
+      {
+        "executionId": "a23a1b7f-6c2b-49ea-b34d-24b26cf5c48d",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796235306333
+      },
+      {
+        "executionId": "a23a1b7f-6c2b-49ea-b34d-24b26cf5c48d",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796235758852
+      },
+      {
+        "executionId": "a23a1b7f-6c2b-49ea-b34d-24b26cf5c48d",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796236099236
+      }
+    ],
+    "2.4 Write property test for padding round-trip": [
+      {
+        "executionId": "a23a1b7f-6c2b-49ea-b34d-24b26cf5c48d",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796235306829
+      },
+      {
+        "executionId": "a23a1b7f-6c2b-49ea-b34d-24b26cf5c48d",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796236099613
+      },
+      {
+        "executionId": "a23a1b7f-6c2b-49ea-b34d-24b26cf5c48d",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796236231311
+      }
+    ],
+    "2.5 Write property test for input immutability": [
+      {
+        "executionId": "a23a1b7f-6c2b-49ea-b34d-24b26cf5c48d",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796235307241
+      },
+      {
+        "executionId": "a23a1b7f-6c2b-49ea-b34d-24b26cf5c48d",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796236231864
+      },
+      {
+        "executionId": "a23a1b7f-6c2b-49ea-b34d-24b26cf5c48d",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796236373923
+      }
+    ],
+    "3. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "a23a1b7f-6c2b-49ea-b34d-24b26cf5c48d",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796235307785
+      },
+      {
+        "executionId": "a23a1b7f-6c2b-49ea-b34d-24b26cf5c48d",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796237160545
+      },
+      {
+        "executionId": "a23a1b7f-6c2b-49ea-b34d-24b26cf5c48d",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796237320653
+      }
+    ],
+    "4. Create `src/opsroom/Ticker.tsx`": [
+      {
+        "executionId": "a23a1b7f-6c2b-49ea-b34d-24b26cf5c48d",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796235308258
+      },
+      {
+        "executionId": "a23a1b7f-6c2b-49ea-b34d-24b26cf5c48d",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796235407181
+      },
+      {
+        "executionId": "a23a1b7f-6c2b-49ea-b34d-24b26cf5c48d",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796235603440
+      }
+    ],
+    "5. Add ticker styling to `src/App.css`": [
+      {
+        "executionId": "a23a1b7f-6c2b-49ea-b34d-24b26cf5c48d",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796235308768
+      },
+      {
+        "executionId": "a23a1b7f-6c2b-49ea-b34d-24b26cf5c48d",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796236422113
+      },
+      {
+        "executionId": "a23a1b7f-6c2b-49ea-b34d-24b26cf5c48d",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796236590476
+      }
+    ],
+    "6. Wire the ticker into `src/App.tsx`": [
+      {
+        "executionId": "a23a1b7f-6c2b-49ea-b34d-24b26cf5c48d",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796235309072
+      },
+      {
+        "executionId": "a23a1b7f-6c2b-49ea-b34d-24b26cf5c48d",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796236422800
+      },
+      {
+        "executionId": "a23a1b7f-6c2b-49ea-b34d-24b26cf5c48d",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796236780153
+      }
+    ],
+    "7.1 Write unit tests for `Ticker` with `renderToStaticMarkup`": [
+      {
+        "executionId": "a23a1b7f-6c2b-49ea-b34d-24b26cf5c48d",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796235309398
+      },
+      {
+        "executionId": "a23a1b7f-6c2b-49ea-b34d-24b26cf5c48d",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796236780614
+      },
+      {
+        "executionId": "a23a1b7f-6c2b-49ea-b34d-24b26cf5c48d",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796236945534
+      }
+    ],
+    "7.2 Write a CSS check for reduced motion and pausing": [
+      {
+        "executionId": "a23a1b7f-6c2b-49ea-b34d-24b26cf5c48d",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796235309865
+      },
+      {
+        "executionId": "a23a1b7f-6c2b-49ea-b34d-24b26cf5c48d",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796236781521
+      },
+      {
+        "executionId": "a23a1b7f-6c2b-49ea-b34d-24b26cf5c48d",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796237159698
+      }
+    ],
+    "8. Run `npm run check`; tests, build and lint must pass; then STOP": [
+      {
+        "executionId": "a23a1b7f-6c2b-49ea-b34d-24b26cf5c48d",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796235310560
+      },
+      {
+        "executionId": "a23a1b7f-6c2b-49ea-b34d-24b26cf5c48d",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796237321202
+      },
+      {
+        "executionId": "a23a1b7f-6c2b-49ea-b34d-24b26cf5c48d",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796237525397
+      }
+    ],
+    "2. Write property tests for `tickerLines`": [
+      {
+        "executionId": "a23a1b7f-6c2b-49ea-b34d-24b26cf5c48d",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796236374323
+      }
+    ],
+    "7. Write unit and CSS tests for the component and styling": [
+      {
+        "executionId": "a23a1b7f-6c2b-49ea-b34d-24b26cf5c48d",
+        "chatSessionId": "sess_fcfdd3d1-91ea-44a9-88b0-341eb6656216",
+        "timestamp": 1796237159991
+      }
+    ]
+  }
+}

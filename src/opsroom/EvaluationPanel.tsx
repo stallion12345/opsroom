@@ -23,25 +23,48 @@ export const EvaluationPanel = ({
       </>
     ) : (
       <>
-        <table className="evaluation-table">
-          <caption>Held-out seeds, stored results</caption>
-          <thead>
-            <tr>
-              <th scope="col">Metric</th>
-              <th scope="col">Naive dashboard</th>
-              <th scope="col">Opsroom</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row) => (
-              <tr key={row.label}>
-                <th scope="row">{row.label}</th>
-                <td>{row.naive}</td>
-                <td>{row.opsroom}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <div className="eval-cards">
+          <article className="eval-card eval-card-opsroom">
+            <h3 className="eval-card-title">Opsroom (Cyberstride view)</h3>
+            <table>
+              <caption>Held-out seeds, stored results</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Metric</th>
+                  <th scope="col">Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((row) => (
+                  <tr key={row.label}>
+                    <th scope="row">{row.label}</th>
+                    <td>{row.opsroom}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </article>
+          <article className="eval-card eval-card-naive">
+            <h3 className="eval-card-title">Naive threshold dashboard</h3>
+            <table>
+              <caption>Held-out seeds, stored results</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Metric</th>
+                  <th scope="col">Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((row) => (
+                  <tr key={row.label}>
+                    <th scope="row">{row.label}</th>
+                    <td>{row.naive}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </article>
+        </div>
         <p className="evaluation-seeds">{seedsText}</p>
         <p className="evaluation-statement">{statement}</p>
       </>

@@ -187,14 +187,16 @@ The ambiguities found in the sources are listed in the Decisions section, number
 
 ### Requirement 14: Forecast consumption
 
-**User Story:** As a logistics officer, I want a cautious consumption forecast, so that stock risk is not understated during a rise.
+**User Story:** As a logistics officer, I want a stable consumption forecast that a single transient breach cannot inflate, so that stock risk follows confirmed demand.
 
 #### Acceptance Criteria
 
-1. WHEN a Series has a Baseline and its Breach_Run is 1 or more, THE Cyberstride SHALL compute Forecast_Consumption as the largest of the Baseline mean, the arithmetic mean of `consumed` over the current Breach_Run, and `minConsumption` (default 0.5).
-2. WHILE a Series has a Baseline and its Breach_Run is 0, THE Cyberstride SHALL compute Forecast_Consumption as the larger of the Baseline mean and `minConsumption`, excluding the Breach_Run mean from the comparison.
+1. WHILE a Series has a Baseline, THE Cyberstride SHALL compute Forecast_Consumption as the larger of the Baseline mean and `minConsumption` (default 0.5), for every Breach_Run value, and SHALL NOT use the mean of `consumed` over the current Breach_Run.
+2. WHEN a `structuralShift` is confirmed, THE Cyberstride SHALL compute Forecast_Consumption from that report onward from the reset Baseline mean, which equals the run mean (Requirement 13).
 3. WHILE a Series has no Baseline because it has no non-censored Accepted_Report, THE Cyberstride SHALL use `minConsumption` as Forecast_Consumption (Q8).
 4. WHEN Forecast_Consumption is computed, THE Cyberstride SHALL return a finite number greater than or equal to `minConsumption`, and SHALL leave the Baseline, Breach_Run and stored Series state unchanged.
+
+> **Amended:** Criteria 1 and 2 previously set Forecast_Consumption to the largest of the Baseline mean, the Breach_Run mean, and `minConsumption` while the Breach_Run was 1 or more. The seeds 1–20 diagnosis showed that every Cyberstride false action was `stockoutRisk`, and that 40 of 40 spike series plus about 50 clean series raised one. The Breach_Run mean multiplied the forecast on a single transient breach and dropped `periodsOfStock` below `leadTimePeriods`. Trade-off: during a real rise the forecast lags by up to `persistK` − 1 reports until the shift is confirmed.
 
 ### Requirement 15: Compute periods of stock
 

@@ -55,10 +55,31 @@ export const initSimulation = (
 export const lastPeriod = (sim: Simulation): number =>
   sim.dataset.periodCount - 1
 
-export const advanceTo = (sim: Simulation, target: number): Simulation => {
-  const last = lastPeriod(sim)
+const clampTarget = (sim: Simulation, target: number): number => {
   const requested = Number.isFinite(target) ? Math.floor(target) : sim.period
-  const clamped = Math.min(Math.max(requested, 0), last)
+  return Math.min(Math.max(requested, 0), lastPeriod(sim))
+}
+
+// Returns the Simulation after each newly ingested period in
+// (sim.ingestedThrough, clamp(target)], ascending. Each period is ingested
+// once, so the work is linear in the number of new periods. Empty when
+// nothing new needs ingesting.
+export const statesThrough = (
+  sim: Simulation,
+  target: number,
+): ReadonlyArray<Simulation> => {
+  const clamped = clampTarget(sim, target)
+  const out: Simulation[] = []
+  let state = sim.state
+  for (let p = sim.ingestedThrough + 1; p <= clamped; p++) {
+    state = ingestAll(state, sim.byPeriod[p] ?? [])
+    out.push({ ...sim, period: p, ingestedThrough: p, state })
+  }
+  return out
+}
+
+export const advanceTo = (sim: Simulation, target: number): Simulation => {
+  const clamped = clampTarget(sim, target)
 
   if (clamped > sim.ingestedThrough) {
     let state = sim.state

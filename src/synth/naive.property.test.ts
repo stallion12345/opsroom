@@ -1,10 +1,14 @@
 import { describe, it, expect } from 'vitest'
 import * as fc from 'fast-check'
-import { generate } from './generate'
 import { buildSynthConfig } from './config'
 import type { SynthConfig } from './config'
 import { naiveFlagsAt, naiveFlagSweep } from './naive'
 import type { NaiveFlag } from './naive'
+import {
+  generateOrInfeasible,
+  hasStockoutLabel,
+  naturalDeclineViolations,
+} from './test-support'
 
 // Feature: synth, Property 6: Naive dashboard reads only past reports
 // **Validates: Requirements R10.1, R10.2, R10.5**
@@ -16,17 +20,32 @@ const anySeed = fc.oneof(
   fc.constantFrom(0, MAX_SEED),
 )
 
-// Small valid grids. Fault counts are clamped to the capacity left.
+// openingStock is mostly the real default 'deliveryTarget', with numeric values
+// still drawn.
+const openingStockArb = fc.oneof(
+  { weight: 4, arbitrary: fc.constant('deliveryTarget' as const) },
+  { weight: 1, arbitrary: fc.integer({ min: 200, max: 2000 }) },
+)
+
+// delayCount is at least 1 in most runs; 0 stays possible.
+const delayCountArb = fc.oneof(
+  { weight: 1, arbitrary: fc.constant(0) },
+  { weight: 3, arbitrary: fc.integer({ min: 1, max: 2 }) },
+)
+
+// Small valid grids. Fault counts are clamped to the capacity left, delay first
+// so that it is not crowded out by the other faults. periodCount reaches 50 so a
+// stockout window fits with 'deliveryTarget'.
 const smallConfig: fc.Arbitrary<SynthConfig> = fc
   .record({
     facilityCount: fc.integer({ min: 1, max: 4 }),
     commodityCount: fc.integer({ min: 1, max: 3 }),
-    periodCount: fc.integer({ min: 20, max: 40 }),
+    periodCount: fc.integer({ min: 20, max: 50 }),
     resupplyIntervalPeriods: fc.integer({ min: 3, max: 10 }),
     safetyPeriods: fc.integer({ min: 7, max: 12 }),
-    openingStock: fc.integer({ min: 200, max: 2000 }),
+    openingStock: openingStockArb,
     surgeCount: fc.integer({ min: 0, max: 2 }),
-    delayCount: fc.integer({ min: 0, max: 2 }),
+    delayCount: delayCountArb,
     spikeCount: fc.integer({ min: 0, max: 2 }),
     silentCount: fc.integer({ min: 0, max: 1 }),
     naiveStockLevel: fc.integer({ min: 0, max: 3000 }),
@@ -35,10 +54,10 @@ const smallConfig: fc.Arbitrary<SynthConfig> = fc
   .map((r) => {
     const silentCount = Math.min(r.silentCount, r.facilityCount - 1)
     let room = (r.facilityCount - silentCount) * r.commodityCount
-    const surgeCount = Math.min(r.surgeCount, room)
-    room -= surgeCount
     const delayCount = Math.min(r.delayCount, room)
     room -= delayCount
+    const surgeCount = Math.min(r.surgeCount, room)
+    room -= surgeCount
     const spikeCount = Math.min(r.spikeCount, room)
     return buildSynthConfig({ ...r, silentCount, surgeCount, delayCount, spikeCount })
   })
@@ -51,11 +70,23 @@ const scenario = smallConfig.chain((config) =>
   }),
 )
 
+// Minimum share of runs that must generate a Stockout_Label and check the
+// natural-decline invariant (design Open Question 19).
+const MIN_SHARE = 0.25
+
 describe('Property 6: Naive dashboard reads only past reports', () => {
   it('ignores later reports, matches an independent oracle, and agrees with the sweep', () => {
+    let runs = 0
+    let checkedRuns = 0
     fc.assert(
       fc.property(scenario, ({ config, seed, period }) => {
-        const dataset = generate(seed, config)
+        runs++
+        const dataset = generateOrInfeasible(seed, config)
+        if (dataset === null) return
+        if (hasStockoutLabel(dataset)) {
+          expect(naturalDeclineViolations(dataset, config.resupplyIntervalPeriods)).toEqual([])
+          checkedRuns++
+        }
         const flags = naiveFlagsAt(dataset, period, config)
 
         // (1) Withholding later reports changes nothing.
@@ -104,5 +135,7 @@ describe('Property 6: Naive dashboard reads only past reports', () => {
       }),
       { numRuns: 100 },
     )
+    console.log(`P6 small grids: ${checkedRuns}/${runs} runs reached a delay label`)
+    expect(checkedRuns).toBeGreaterThanOrEqual(Math.ceil(MIN_SHARE * runs))
   }, 60000)
 })

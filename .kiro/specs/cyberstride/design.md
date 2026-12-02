@@ -89,7 +89,9 @@ export const periodsOfStock: (series: Series, config: Config) => number | null
 
 `replaySeriesAt` folds `stepSeries` over the Series' own stored Accepted_Reports up to `period`, starting from `emptySeries`. Because `stepSeries` is a pure fold step, replaying is just `reports.filter(r => r.period <= period).reduce(stepSeries, emptySeries(...))`, giving R23's "past period uses only reports at or before it" directly from the data available (the Series already stores every Accepted_Report, append-only, per R2.2).
 
-`forecastConsumption` and `periodsOfStock` implement R14 and R15 against whatever `Series` they are given — the live one from `ingest`, or one produced by `replaySeriesAt` for a past Reading_Period — so the forecast/periods-of-stock rules do not need to know which case they are in.
+`forecastConsumption` and `periodsOfStock` implement R14 and R15 against whatever `Series` they are given — the live one from `ingest`, or one produced by `replaySeriesAt` for a past Reading_Period — so the forecast/periods-of-stock rules do not need to know which case they are in. `forecastConsumption` returns `max(baseline mean, minConsumption)`, or `minConsumption` when the Series has no Baseline.
+
+**Amendment note (R14, forecast breach-run mean removed):** `forecastConsumption` previously also took the mean of `consumed` over the open breach run into account. That term was removed. Reason: in the seeds 1–20 diagnosis, every Cyberstride false action was `stockoutRisk`, across 40/40 spike series and about 50 clean series. Trade-off: on a real rise in consumption, the forecast lags by up to `persistK − 1` reports, until the structural shift is confirmed and the baseline resets.
 
 ### `signals.ts`
 
@@ -261,9 +263,9 @@ Prework analysis (see tool output) classified every acceptance criterion and the
 
 **Validates: Requirements 13.1, 13.2, 13.3, 13.4**
 
-### Property 12: Forecast consumption is the floored maximum of baseline and run mean
+### Property 12: Forecast consumption is the floored baseline mean
 
-*For any* Series, `forecastConsumption` SHALL return a finite number greater than or equal to `minConsumption`, equal to: `minConsumption` when the Series has no Baseline; otherwise the larger of the Baseline mean and `minConsumption` when `breachRun` is 0; otherwise the largest of the Baseline mean, the arithmetic mean of `consumed` over the current breach run, and `minConsumption`. Calling it SHALL leave the Series unchanged.
+*For any* Series, `forecastConsumption` SHALL return a finite number greater than or equal to `minConsumption`, equal to `minConsumption` when the Series has no Baseline, and otherwise exactly the larger of the Baseline mean and `minConsumption` for every `breachRun` value. Changing the `consumed` values of reports inside an open breach run SHALL NOT change the result. Calling it SHALL leave the Series unchanged.
 
 **Validates: Requirements 14.1, 14.2, 14.3, 14.4**
 
@@ -360,7 +362,7 @@ No other part of the module uses exceptions, `null` as a sentinel is used only w
 
 **Property tests** (Vitest + `fast-check`, minimum 100 runs each, one test per property above): each test imports `describe`, `it`, and `expect` explicitly from `vitest` (per the steering file and R25.1), is tagged in a comment with `Feature: cyberstride, Property {n}: {property text}`, and is placed in the `*.test.ts` file beside the source file that owns the behavior (Property 1–3 and the `Config`/determinism properties in `index.test.ts`; Properties 4–13 in `filter.test.ts`; Properties 14–19 in `signals.test.ts`; Property 20 split across `index.test.ts` for the integration-level equivalence and `filter.test.ts` for `replaySeriesAt`'s own correctness; Property 23 in `config.test.ts`).
 
-Property 15 needs a generator that produces series whose baseline changes during a low-stock run (for example, a rising baseline or a confirmed structural shift), so that a stock-only backward scan would give a different `stockoutRisk` `raisedPeriod` than the filter replay. Add at least one fixed example of this case to `signals.test.ts`.
+Under amended R14 the baseline is frozen during a breach run, so a breach run on its own no longer moves the forecast; the forecast changes through non-breach baseline updates or when a structural shift is confirmed. Property 15 therefore needs a generator that produces confirmed structural shifts during the low-stock run, so that a stock-only backward scan would give a different `stockoutRisk` `raisedPeriod` than the filter replay. Add at least one fixed example of this case to `signals.test.ts`.
 
 Generators are built with `fast-check` arbitraries composed in a small `arbitraries.ts` helper (not exported from the package, used only by tests): a `ReportEvent` arbitrary parameterized by validity (valid, invalid-period, invalid-number, invalid-id), a `Series`-building arbitrary that folds a random list of valid reports through `stepSeries` to reach an arbitrary but internally-consistent `Series`, and a `Config` arbitrary restricted to the valid ranges (plus a separate "deliberately out of range, in exactly one field" arbitrary for Property 23's error-naming half). Property tests assert invariants and directions — equality of two computed states, a boolean classification, an inequality on `periodsOfStock` — never an exact tuned number, per the steering file.
 

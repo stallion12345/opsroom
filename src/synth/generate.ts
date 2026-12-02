@@ -1,3 +1,4 @@
+import { defaultConfig } from '../core/config'
 import type { ReportEvent } from '../core/types'
 import { defaultSynthConfig, validateSynthConfig } from './config'
 import type { SynthConfig } from './config'
@@ -7,6 +8,7 @@ import {
   injectSilentFacility,
   injectSpike,
   injectSurge,
+  planDelayedResupply,
 } from './faults'
 import type { InjectResult, SeriesKey } from './faults'
 import { makeStreams, nextInt, normal } from './rng'
@@ -56,9 +58,25 @@ export const COMMODITY_LABEL =
   'Illustrative placeholder commodity. Not a clinical recommendation.'
 
 const MAX_STOCK = 999_999_999
-const MIN_BASE_RATE = 5
-const MAX_BASE_RATE = 20
+export const MIN_BASE_RATE = 5
+export const MAX_BASE_RATE = 20
 const NOISE_SD_FRACTION = 0.2
+
+/**
+ * Max_Demand (R9.9, design Open Question 18): the largest Normal_Demand the
+ * demand model can draw for any Series under any Seed.
+ *
+ * The sample is round(max(0, rate + sd * sqrt(-2 ln u1) * cos(2 pi u2))) with
+ * sd = NOISE_SD_FRACTION * rate and u1 = 1 - rng(). rng() has 32 bits, so its
+ * largest value is (2^32 - 1) / 2^32 and u1 is at least 2^-32. The factor
+ * sqrt(-2 ln u1) is then at most sqrt(-2 ln 2^-32) = sqrt(64 ln 2), about
+ * 6.658, and cos is at most 1. The sample is increasing in rate, so the
+ * highest base rate gives the bound: 20 * (1 + 0.2 * 6.658) = 46.63, which
+ * rounds to 47.
+ */
+export const MAX_SERIES_DEMAND: number = Math.round(
+  MAX_BASE_RATE * (1 + NOISE_SD_FRACTION * Math.sqrt(-2 * Math.log(2 ** -32))),
+)
 
 const makeIds = (prefix: string, count: number): string[] => {
   const width = String(count).length
@@ -85,13 +103,29 @@ export const generate = (
   assertUniqueIds(commodityIds, 'commodity roster')
 
   const drafts: SeriesDraft[] = []
+  // Resolved opening stock per series index. Used for the base draft and for
+  // fault injection, so a series is never built from one value and labelled
+  // from another (R3.5, R3.6).
+  const openings: number[] = []
   for (let f = 0; f < facilityCount; f++) {
     for (let c = 0; c < commodityCount; c++) {
       const index = f * commodityCount + c
-      const opening = Array.isArray(config.openingStock)
-        ? (config.openingStock as ReadonlyArray<number>)[index]
-        : (config.openingStock as number)
       const baseRate = nextInt(streams.grid, MIN_BASE_RATE, MAX_BASE_RATE)
+
+      // Resolve after the base rate is drawn. No random number is drawn here.
+      const setting = config.openingStock
+      const opening: number =
+        setting === 'deliveryTarget'
+          ? Math.ceil(baseRate * interval + config.safetyPeriods * baseRate)
+          : Array.isArray(setting)
+            ? (setting as ReadonlyArray<number>)[index]
+            : (setting as number)
+      if (!Number.isInteger(opening) || opening < 0 || opening > MAX_STOCK) {
+        throw new Error(
+          `openingStock resolved to ${opening} for Series ${facilityIds[f]}/${commodityIds[c]}: must be an integer from 0 to ${MAX_STOCK}`,
+        )
+      }
+      openings.push(opening)
 
       const consumed: number[] = []
       const received: number[] = []
@@ -161,10 +195,7 @@ export const generate = (
   const indexOf = (key: SeriesKey): number =>
     facilityIds.indexOf(key.facilityId) * commodityCount +
     commodityIds.indexOf(key.commodityId)
-  const openingOf = (index: number): number =>
-    Array.isArray(config.openingStock)
-      ? (config.openingStock as ReadonlyArray<number>)[index]
-      : (config.openingStock as number)
+  const openingOf = (index: number): number => openings[index]
 
   const faultLabels: FaultLabel[] = []
   for (const group of choice.silent) {
@@ -196,7 +227,34 @@ export const generate = (
     }
   }
   apply(choice.surge, injectSurge)
-  apply(choice.delay, injectDelayedResupply)
+
+  // Delayed resupply: plan each chosen Series in order, then build it from the
+  // plan. A Series with no plan makes the whole configuration infeasible (R6.7).
+  // The draft's `consumed` is the Normal_Demand here, because no fault has
+  // touched a delay Series (the chosen Series are disjoint).
+  for (const key of choice.delay) {
+    const i = indexOf(key)
+    const plan = planDelayedResupply(drafts[i], openingOf(i), config, streams.faults)
+    if (plan === null) {
+      const minS = defaultConfig.leadTimePeriods + defaultConfig.warmupReports
+      throw new Error(
+        `delayedResupply constraints are infeasible for Series ${key.facilityId}/${key.commodityId}: ` +
+          `no Scheduled_Delivery_Period gives a stockoutPeriod between ${minS} and ${periodCount - 2}`,
+      )
+    }
+    const result = injectDelayedResupply(drafts[i], openingOf(i), config, plan)
+    // R9.9: the stockout consumes no more than one period of demand can draw.
+    if (result.draft.consumed[plan.stockoutPeriod] > MAX_SERIES_DEMAND) {
+      throw new Error(
+        `delayedResupply invariant violated for Series ${key.facilityId}/${key.commodityId} ` +
+          `(F=${plan.firstAffectedPeriod}, stockoutPeriod=${plan.stockoutPeriod}): ` +
+          `consumed at the stockout is ${result.draft.consumed[plan.stockoutPeriod]}, above MAX_SERIES_DEMAND ${MAX_SERIES_DEMAND}`,
+      )
+    }
+    drafts[i] = result.draft
+    faultLabels.push(result.label)
+  }
+
   apply(choice.spike, injectSpike)
 
   const sortedLabels = [...faultLabels].sort((a, b) => {

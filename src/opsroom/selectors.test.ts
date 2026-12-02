@@ -1,13 +1,17 @@
 import { describe, expect, it } from 'vitest'
+import { escalate } from '../core/escalation'
+import type { Observation } from '../core/escalation'
 import type { Signal, SignalKind, Tier } from '../core/types'
 import type { Dataset } from '../synth/generate'
 import {
   announcement,
   emptyMessage,
+  escalationView,
   facilityCells,
   hexLabel,
   newSignalCount,
   queueCards,
+  selectedEscalation,
 } from './selectors'
 
 const makeDataset = (
@@ -107,5 +111,46 @@ describe('hexLabel', () => {
     expect(hexLabel('F03', 2, 1)).toBe(
       'Facility F03, 2 action signals, 1 advisory signal',
     )
+  })
+})
+
+describe('selectedEscalation', () => {
+  const stockout = makeSignal('stockout', 'action', 0)
+  const history: ReadonlyArray<Observation> = [
+    { period: 0, signals: [] },
+    { period: 1, signals: [stockout] },
+    { period: 2, signals: [stockout] },
+  ]
+  const view = escalationView(history, [], 2)
+
+  it('builds a non-empty view from the fixed history', () => {
+    expect(view.length).toBe(1)
+  })
+
+  it('returns null when the resolved selection is null', () => {
+    expect(selectedEscalation(view, null)).toBeNull()
+  })
+
+  it('returns null when the resolved selection has a null signal', () => {
+    expect(
+      selectedEscalation(view, {
+        facilityId: 'F01',
+        commodityId: 'C01',
+        signal: null,
+      }),
+    ).toBeNull()
+  })
+
+  it('returns the matching result when the selected signal is in the view', () => {
+    const result = selectedEscalation(view, {
+      facilityId: 'F01',
+      commodityId: 'C01',
+      signal: stockout,
+    })
+    expect(result).not.toBeNull()
+    expect(result).toBe(view[0])
+    expect(result).toEqual(escalate(history, [], 2)[0])
+    expect(result?.facilityId).toBe('F01')
+    expect(result?.kind).toBe('stockout')
   })
 })

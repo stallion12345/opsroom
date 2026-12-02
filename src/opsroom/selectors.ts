@@ -1,5 +1,9 @@
+import { defaultConfig } from '../core/config'
+import { escalate, signalKey as buildSignalKey } from '../core/escalation'
+import type { AckEvent, EscalationResult, Observation } from '../core/escalation'
 import type { Signal, SignalKind } from '../core/types'
 import type { Dataset } from '../synth/generate'
+import type { ResolvedSelection } from './detail'
 import { pad3 } from './simulation'
 
 export type FacilityCell = {
@@ -108,3 +112,24 @@ export const announcement = (count: number, period: number): string =>
 
 export const emptyMessage = (period: number): string =>
   `All series normal. No signals at period ${pad3(period)}.`
+
+export const escalationView = (
+  history: ReadonlyArray<Observation>,
+  acks: ReadonlyArray<AckEvent>,
+  period: number,
+): ReadonlyArray<EscalationResult> =>
+  escalate(
+    history.filter((o) => o.period <= period),
+    acks.filter((a) => a.period <= period),
+    period,
+    defaultConfig,
+  )
+
+export const selectedEscalation = (
+  view: ReadonlyArray<EscalationResult>,
+  resolved: ResolvedSelection | null,
+): EscalationResult | null => {
+  if (resolved === null || resolved.signal === null) return null
+  const key = buildSignalKey(resolved.signal)
+  return view.find((r) => r.signalKey === key) ?? null
+}

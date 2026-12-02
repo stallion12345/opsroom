@@ -16,7 +16,7 @@ Constraints for every task:
 - Generators reuse `configArb` from `src/core/arbitraries.ts`. Property 7 additionally restricts to `ackGracePeriods >= escalateAfterPeriods`. Observations and raw acks use small local arbitraries (3 to 4 recurring keys, and `unknown` ack values that include malformed ones).
 - Every property test runs at least 100 runs (`numRuns: 100` or more), carries the tag `Feature: escalation, Property N: title`, and asserts only invariants and ordering relations.
 - Never weaken a property or narrow its generators. If fast-check shrinks to a counterexample, stop and report the counterexample and seed.
-- Pending approval: the amendments to R9.8 (design Open Question 1) and R10.7 (Open Question 11) in requirements.md have not been applied. The implementation follows the design's recommendations.
+- The amendments to R9.8 and R10.7 are applied in requirements.md. The implementation and tests follow the amended wording.
 
 ## Tasks
 
@@ -109,9 +109,9 @@ Constraints for every task:
   - [x] 3.3 Write property test for acknowledging in `src/core/escalation-ack-monotone.property.test.ts`
     - **Property 7: Acknowledging never lowers an already-reached level or raises one earlier**
     - Tag: `Feature: escalation, Property 7: Acknowledging never lowers an already-reached level or raises one earlier`
-    - Follow the restated form in design.md (Open Question 11): the level with an added valid ack at `a` is `>=` the level of the same Episode without the ack at Current_Period `a`
-    - Second clause: restrict the Config generator to `ackGracePeriods >= escalateAfterPeriods`, and assert the ack never makes the level 1 where it is 0 without it
-    - The R10.7 wording amendment is pending user approval
+    - Follow the amended R10.7 and design Property 7 with both clauses
+    - Clause 1: the level with one added valid ack at `a`, read at Current_Period C, is `>=` the level of the same Episode without the ack, read at `m`, where `m = a` when the Episode is unresolved at C and `m = min(a, lastPresentPeriod)` when it is resolved at C
+    - Clause 2: restrict the Config generator to `ackGracePeriods >= escalateAfterPeriods`, allow any base ack list, and assert that a level of 1 with the added ack implies `E - Opened_Period > escalateAfterPeriods`, where `E` is C if unresolved and `lastPresentPeriod` if resolved
     - **Validates: Requirements 10.7**
 
   - [x] 3.4 Write property test for level monotonicity in `src/core/escalation-level-monotone.property.test.ts`
@@ -136,8 +136,8 @@ Constraints for every task:
 ## Notes
 
 - Tasks marked with `*` are optional. Only the plain unit tests (3.5) are optional. All eleven property tests are required.
-- Pending user approval: amendments to R9.8 (design Open Question 1) and R10.7 (Open Question 11). The tasks follow the design's recommendations.
-- Property 7 is intentionally narrower than the original R10.7 wording, as explained in design Open Questions 2 and 11.
+- The amendments to R9.8 (design Open Question 1) and R10.7 (Open Questions 2 and 11) are applied in requirements.md. The tasks follow the amended wording.
+- Property 7 follows the amended R10.7, with the two clauses explained in design Open Questions 2 and 11.
 - Run commands one at a time in PowerShell 5.1.
 - This plan stops at task creation. No task has been run.
 

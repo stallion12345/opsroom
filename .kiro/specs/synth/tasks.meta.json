@@ -464,6 +464,278 @@
         "executionId": "a2df2e24-b181-4e54-b0aa-1525fe44a8ef",
         "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
         "timestamp": 1795982335635
+      },
+      {
+        "executionId": "ac7a1f17-3f45-497e-8b78-312b3c6af64d",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796144489419
+      },
+      {
+        "executionId": "ac7a1f17-3f45-497e-8b78-312b3c6af64d",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796144496043
+      },
+      {
+        "executionId": "ac7a1f17-3f45-497e-8b78-312b3c6af64d",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796144913078
+      }
+    ],
+    "12.1 Add the by-kind breakdowns and the naive-only path to `src/synth/evaluate.ts`": [
+      {
+        "executionId": "4031fbcb-5c82-4fdc-897a-3471ccc5a0f5",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796073060929
+      },
+      {
+        "executionId": "4031fbcb-5c82-4fdc-897a-3471ccc5a0f5",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796073369471
+      }
+    ],
+    "12.2 Write property tests for the breakdowns and the naive-only path in `src/synth/evaluate-breakdown.property.test.ts`": [
+      {
+        "executionId": "4031fbcb-5c82-4fdc-897a-3471ccc5a0f5",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796073369886
+      },
+      {
+        "executionId": "4031fbcb-5c82-4fdc-897a-3471ccc5a0f5",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796073625251
+      }
+    ],
+    "12.3 Change `tune` to select the naive thresholds separately, and add the naive grid, in `src/synth/tune.ts`": [
+      {
+        "executionId": "4031fbcb-5c82-4fdc-897a-3471ccc5a0f5",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796073624585
+      },
+      {
+        "executionId": "4031fbcb-5c82-4fdc-897a-3471ccc5a0f5",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796073940880
+      }
+    ],
+    "12.4 Write the property test for `selectedNaive` in `src/synth/tune.selected-naive.property.test.ts`": [
+      {
+        "executionId": "4031fbcb-5c82-4fdc-897a-3471ccc5a0f5",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796073940368
+      },
+      {
+        "executionId": "4031fbcb-5c82-4fdc-897a-3471ccc5a0f5",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796074221109
+      }
+    ],
+    "12.5 Create the table formatter in `src/synth/table.ts`": [
+      {
+        "executionId": "4031fbcb-5c82-4fdc-897a-3471ccc5a0f5",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796074220345
+      },
+      {
+        "executionId": "4031fbcb-5c82-4fdc-897a-3471ccc5a0f5",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796074447430
+      }
+    ],
+    "12.7 Create the diagnosis script `scripts/tune-diagnosis.script.ts`": [
+      {
+        "executionId": "4031fbcb-5c82-4fdc-897a-3471ccc5a0f5",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796074448215
+      },
+      {
+        "executionId": "4031fbcb-5c82-4fdc-897a-3471ccc5a0f5",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796074705650
+      }
+    ],
+    "12.8 Run `npm run check`": [
+      {
+        "executionId": "4031fbcb-5c82-4fdc-897a-3471ccc5a0f5",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796074705099
+      },
+      {
+        "executionId": "4031fbcb-5c82-4fdc-897a-3471ccc5a0f5",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796074905568
+      }
+    ],
+    "12.9 Run the diagnosis script once, report the table, then STOP": [
+      {
+        "executionId": "4031fbcb-5c82-4fdc-897a-3471ccc5a0f5",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796074905118
+      },
+      {
+        "executionId": "4031fbcb-5c82-4fdc-897a-3471ccc5a0f5",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796075283204
+      }
+    ],
+    "12. Tuning diagnosis (Tuning_Seeds 1 to 20 only)": [
+      {
+        "executionId": "4031fbcb-5c82-4fdc-897a-3471ccc5a0f5",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796075283531
+      }
+    ],
+    "12.10 Read-only data diagnosis of Cyberstride candidate 9 (Tuning_Seeds 1 to 20 only)": [
+      {
+        "executionId": "fb4ab022-6e19-4a00-8c53-1a20da35ee50",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796075778934
+      },
+      {
+        "executionId": "fb4ab022-6e19-4a00-8c53-1a20da35ee50",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796075906125
+      }
+    ],
+    "13.3 Defaults: `safetyPeriods` 10 and `openingStock` 'deliveryTarget' in `src/synth/config.ts` and `src/synth/generate.ts`": [
+      {
+        "executionId": "c6f851a0-8982-43b4-ac46-6daf12adfea9",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796078972140
+      },
+      {
+        "executionId": "e1364a82-a2e9-4be3-af5d-191f88a95651",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796139553867
+      },
+      {
+        "executionId": "e1364a82-a2e9-4be3-af5d-191f88a95651",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796139624886
+      },
+      {
+        "executionId": "e1364a82-a2e9-4be3-af5d-191f88a95651",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796139634866
+      },
+      {
+        "executionId": "e1364a82-a2e9-4be3-af5d-191f88a95651",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796140022059
+      }
+    ],
+    "13.1 Replace the forced drain of the delayed resupply by a natural decline in `src/synth/faults.ts` and `src/synth/generate.ts`": [
+      {
+        "executionId": "e1364a82-a2e9-4be3-af5d-191f88a95651",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796140118745
+      }
+    ],
+    "13.2 Update the Property 3 test to the natural-decline invariant and recheck the other property tests": [
+      {
+        "executionId": "92141f59-375a-44e1-8125-0b0d51df3fe5",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796140933300
+      },
+      {
+        "executionId": "ac7a1f17-3f45-497e-8b78-312b3c6af64d",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796143078655
+      },
+      {
+        "executionId": "ac7a1f17-3f45-497e-8b78-312b3c6af64d",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796143084843
+      },
+      {
+        "executionId": "ac7a1f17-3f45-497e-8b78-312b3c6af64d",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796143884311
+      }
+    ],
+    "13.4 Make `buildCandidateGrid` return 12 distinct candidates in `src/synth/tune.ts`": [
+      {
+        "executionId": "ac7a1f17-3f45-497e-8b78-312b3c6af64d",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796143958420
+      },
+      {
+        "executionId": "ac7a1f17-3f45-497e-8b78-312b3c6af64d",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796144104436
+      }
+    ],
+    "13.5 Run `npm run check`": [
+      {
+        "executionId": "ac7a1f17-3f45-497e-8b78-312b3c6af64d",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796144141807
+      },
+      {
+        "executionId": "ac7a1f17-3f45-497e-8b78-312b3c6af64d",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796144289119
+      }
+    ],
+    "13.6 Run the diagnosis script once, print the table in full, then STOP": [
+      {
+        "executionId": "ac7a1f17-3f45-497e-8b78-312b3c6af64d",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796144329720
+      },
+      {
+        "executionId": "ac7a1f17-3f45-497e-8b78-312b3c6af64d",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796144446867
+      }
+    ],
+    "13. Generator and grid fixes (Tuning_Seeds 1 to 20 only)": [
+      {
+        "executionId": "ac7a1f17-3f45-497e-8b78-312b3c6af64d",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796144447295
+      }
+    ],
+    "14.1 Preserve the first results and add the re-evaluation disclosure": [
+      {
+        "executionId": "44a192d0-d73d-4275-b457-ccee3fe17006",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796172444937
+      },
+      {
+        "executionId": "44a192d0-d73d-4275-b457-ccee3fe17006",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796172612405
+      }
+    ],
+    "14.2 Run `npm run evaluate` exactly once (tune on Tuning_Seeds 1 to 20, report on Held_Out_Seeds 101 to 120) and read both results files; never tune afterwards": [
+      {
+        "executionId": "44a192d0-d73d-4275-b457-ccee3fe17006",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796172612694
+      },
+      {
+        "executionId": "44a192d0-d73d-4275-b457-ccee3fe17006",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796172786001
+      }
+    ],
+    "14.3 Run `npm run check`; tests, build and lint must pass; then STOP": [
+      {
+        "executionId": "44a192d0-d73d-4275-b457-ccee3fe17006",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796172786540
+      },
+      {
+        "executionId": "44a192d0-d73d-4275-b457-ccee3fe17006",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796172940653
+      }
+    ],
+    "14. Re-evaluate after the Cyberstride forecast amendment (cyberstride R14)": [
+      {
+        "executionId": "44a192d0-d73d-4275-b457-ccee3fe17006",
+        "chatSessionId": "sess_d14fbf4d-f3ab-4c26-ac5c-a9f6653068e7",
+        "timestamp": 1796172941386
       }
     ]
   }

@@ -273,44 +273,88 @@ export const injectSpike = (
 // Delayed resupply and silent facility injection (R6, R7)
 // ---------------------------------------------------------------------------
 
+/** First affected period F and stockout period S of a delayed resupply (R6). */
+export type DelayedResupplyPlan = {
+  readonly firstAffectedPeriod: number // F, a Scheduled_Delivery_Period
+  readonly stockoutPeriod: number // S
+}
+
 /**
- * Delayed resupply (R6): picks stockoutPeriod S uniformly from
- * [leadTimePeriods + warmupReports, Last_Period - 1] and builds the series so
- * that stock first reaches exactly 0 at S and the postponed delivery arrives
- * at S + 1 (the last affected period).
+ * Plans a delayed resupply by natural decline (R6.2, R6.4, R6.8, R6.9). Pure
+ * and deterministic; the only draws from `rng` are the Fisher-Yates shuffle of
+ * the candidate first affected periods.
  *
- * First affected period F: the period of the latest periodic delivery at or
- * before S (the largest positive multiple of the interval <= S). That
- * delivery is the one skipped; received is 0 for F..S. When S is earlier than
- * the first positive multiple, there is no delivery to skip and F = 0.
- * Deliveries before F follow the jitter-free periodic schedule. Within F..S-1
- * consumption is the original demand capped so stock stays >= 1; at S the
- * remaining stock is consumed, which makes stock exactly 0 at S. At S + 1 the
- * postponed delivery is sized like a normal one; periodic deliveries resume at
- * the next positive multiple of the interval greater than S + 1.
- * Throws an infeasibility error when the range for S is empty.
+ * Candidates are the Scheduled_Delivery_Periods F (positive multiples of the
+ * interval) up to Last_Period - 1, tried in the shuffled order. For each, the
+ * jitter-free periodic prefix gives the stock of period F - 1. From F on,
+ * `received` is 0 and consumption is the Normal_Demand `draft.consumed[p]`.
+ * S is the first p >= F whose demand is at least the stock of p - 1. A
+ * candidate that never stocks out is rejected, and so is one whose S is not in
+ * [leadTimePeriods + warmupReports, Last_Period - 1] (both from defaultConfig).
+ * The first accepted candidate wins. Returns null, and never throws, when no
+ * candidate is accepted. `opening` is the resolved integer opening stock.
+ */
+export const planDelayedResupply = (
+  draft: SeriesDraft,
+  opening: number,
+  config: SynthConfig,
+  rng: Rng,
+): DelayedResupplyPlan | null => {
+  const last = draft.consumed.length - 1
+  const interval = config.resupplyIntervalPeriods
+  const minS = defaultConfig.leadTimePeriods + defaultConfig.warmupReports
+  const maxS = last - 1
+
+  const candidates: number[] = []
+  for (let f = interval; f <= last - 1; f += interval) candidates.push(f)
+  shuffle(rng, candidates)
+
+  // Periodic, jitter-free prefix. It does not depend on F.
+  const base = rebalanceDraft(draft, opening, config, { rateAt: () => draft.baseRate })
+
+  for (const f of candidates) {
+    let prev = base.stock[f - 1]
+    if (!(prev > 0)) continue
+    for (let p = f; p <= last; p++) {
+      const demand = draft.consumed[p]
+      if (demand >= prev) {
+        if (p >= minS && p <= maxS) {
+          return { firstAffectedPeriod: f, stockoutPeriod: p }
+        }
+        break
+      }
+      prev -= demand
+    }
+  }
+  return null
+}
+
+/**
+ * Builds a delayed resupply Series and its label from a plan (R6). Deliveries
+ * before F follow the jitter-free periodic schedule. From F through S,
+ * `received` is 0 and consumption is the Normal_Demand, which is below the
+ * previous stock until S, where `consumed` equals the previous stock so stock
+ * is exactly 0. At S + 1 the postponed delivery is sized like a normal one,
+ * and the periodic schedule resumes at the next positive multiple of the
+ * interval greater than S + 1. Consumption after S is the Normal_Demand capped
+ * at the available stock minus 1. There is no forced drain.
+ *
+ * Throws only when an invariant of R6.2, R6.3, R6.6, R6.8 or R6.9 does not hold
+ * after construction, which is a defect and not a placement outcome.
  */
 export const injectDelayedResupply = (
   draft: SeriesDraft,
   opening: number,
   config: SynthConfig,
-  rng: Rng,
+  plan: DelayedResupplyPlan,
 ): InjectResult => {
   const last = draft.consumed.length - 1
-  const min = defaultConfig.leadTimePeriods + defaultConfig.warmupReports
-  const max = last - 1
-  if (max < min) {
-    throw new Error(
-      `delayedResupply constraints are infeasible: periodCount ${last + 1} leaves no stockoutPeriod between ${min} and ${max}`,
-    )
-  }
-  const s = nextInt(rng, min, max)
+  const f = plan.firstAffectedPeriod
+  const s = plan.stockoutPeriod
   const interval = config.resupplyIntervalPeriods
-  const periodic = Math.floor(s / interval) * interval
-  const f = periodic > 0 ? periodic : 0
 
-  // Periodic, jitter-free prefix; only periods before f are kept from it.
   const base = rebalanceDraft(draft, opening, config, { rateAt: () => draft.baseRate })
+  const target = Math.ceil(draft.baseRate * interval + config.safetyPeriods * draft.baseRate)
 
   const consumed: number[] = []
   const received: number[] = []
@@ -323,19 +367,13 @@ export const injectDelayedResupply = (
     if (p < f) {
       recv = base.received[p]
       used = base.consumed[p]
-    } else if (p <= s) {
-      // received stays 0 through the stockout period.
-      used = p === s ? prev : Math.min(draft.consumed[p], Math.max(0, prev - 1))
+    } else if (p < s) {
+      // Natural decline: Normal_Demand, no delivery.
+      used = draft.consumed[p]
+    } else if (p === s) {
+      used = prev
     } else {
-      if (p === s + 1) {
-        const target = Math.ceil(
-          draft.baseRate * interval + config.safetyPeriods * draft.baseRate,
-        )
-        recv = Math.max(0, Math.min(Math.max(1, target - prev), MAX_STOCK - prev))
-      } else if (p % interval === 0) {
-        const target = Math.ceil(
-          draft.baseRate * interval + config.safetyPeriods * draft.baseRate,
-        )
+      if (p === s + 1 || p % interval === 0) {
         recv = Math.max(0, Math.min(Math.max(1, target - prev), MAX_STOCK - prev))
       }
       used = Math.min(draft.consumed[p], Math.max(0, prev + recv - 1))
@@ -353,6 +391,8 @@ export const injectDelayedResupply = (
         `(F=${f}, stockoutPeriod=${s}): ${what}`,
     )
   }
+  if (!(f > 0 && f % interval === 0)) fail(`F is not a Scheduled_Delivery_Period`)
+  if (!(s > f && s + 1 <= last)) fail(`stockoutPeriod is outside F+1..Last_Period-1`)
   for (let p = f; p <= s; p++) if (received[p] !== 0) fail(`received[${p}] is not 0`)
   if (!(received[s + 1] > 0)) fail(`received[${s + 1}] is not positive`)
   if (stock[s] !== 0) fail(`stock[${s}] is ${stock[s]}, expected 0`)
@@ -368,6 +408,15 @@ export const injectDelayedResupply = (
   for (let p = 0; p < f; p++) {
     if ((received[p] > 0) !== (p > 0 && p % interval === 0)) fail(`delivery before F off schedule at period ${p}`)
   }
+  // R6.8: stock declines by consumption alone from F through S - 1.
+  for (let p = f; p < s; p++) {
+    if (consumed[p] !== draft.consumed[p]) fail(`consumed[${p}] is not the Normal_Demand`)
+    if (!(consumed[p] < stock[p - 1])) fail(`consumed[${p}] is not below the previous stock`)
+  }
+  // R6.9: the stockout consumes exactly the previous stock, and the Normal_Demand
+  // there is at least the previous stock.
+  if (consumed[s] !== stock[s - 1]) fail(`consumed[${s}] is not the previous stock`)
+  if (!(draft.consumed[s] >= stock[s - 1])) fail(`Normal_Demand at ${s} is below the previous stock`)
 
   return {
     draft: { ...draft, consumed, received, stock, present: [...draft.present] },

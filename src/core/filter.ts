@@ -144,21 +144,17 @@ export const replaySeriesAt = (series: Series, period: number, config: Config): 
       emptySeries(series.facilityId, series.commodityId),
     )
 
-/** Forecast consumption per period; never below config.minConsumption. */
+/**
+ * Forecast consumption per period: the baseline mean, floored at config.minConsumption
+ * (config.minConsumption when there is no baseline yet). Reports inside an open breach run
+ * do not affect the forecast until a structural shift resets the baseline.
+ */
 export const forecastConsumption = (series: Series, config: Config): number => {
-  const { baseline, breachRun } = series
+  const { baseline } = series
   if (baseline === null) {
     return config.minConsumption
   }
-  if (breachRun < 1) {
-    return Math.max(baseline.mean, config.minConsumption)
-  }
-  const runReports = series.reports.filter((r) => r.stockOnHand !== 0).slice(-breachRun)
-  const runMean =
-    runReports.length === 0
-      ? 0
-      : runReports.reduce((sum, r) => sum + r.consumed, 0) / runReports.length
-  return Math.max(baseline.mean, runMean, config.minConsumption)
+  return Math.max(baseline.mean, config.minConsumption)
 }
 
 /** Latest stock divided by forecast consumption; null when there are no reports. */
